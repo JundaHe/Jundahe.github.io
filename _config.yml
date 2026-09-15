@@ -8,8 +8,12 @@ title_separator          : "·"
 name                     : &name "Junda He"
 description              : &description "PhD candidate at Singapore Management University, working on AI for software engineering."
 url                      : https://jundahe.github.io
-baseurl                  : ""
-repository               : "JundaHe/JundaHe.github.io"
+# baseurl 故意留空（不写 ""）：GitHub Pages 构建时 jekyll-github-metadata 会按仓库名自动填充——
+# 仓库叫 MyHomePage 时填 "/MyHomePage"，仓库改名为 JundaHe.github.io 后填 ""。
+# 写成 "" 会关闭这个自动填充，导致站点部署在子路径下时 CSS/图片全部 404。
+baseurl                  :
+# 只用于 staticman 评论；线上构建以 PAGES_REPO_NWO 环境变量为准。仓库改名后请同步修改。
+repository               : "JundaHe/MyHomePage"
 
 # ---------- 左侧作者栏 ----------
 # 留空的字段不会渲染出图标，所以只填真正有的链接。

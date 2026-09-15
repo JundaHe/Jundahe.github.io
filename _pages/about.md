@@ -8,6 +8,8 @@ redirect_from:
   - /about.html
 ---
 
+{% include base_path %}
+
 I am a PhD candidate in Computer Science at the [School of Computing and Information Systems](https://scis.smu.edu.sg/),
 [Singapore Management University](https://www.smu.edu.sg/), advised by Prof. David Lo
 as part of the [SOAR](https://soarsmu.github.io/) group. Before SMU, I received an MSc in Software Engineering and a
@@ -17,8 +19,8 @@ My research is on **AI for software engineering**: I build LLM-based agents for 
 increasingly — I work on the harder half of that problem, which is knowing whether they actually work. Benchmarks leak,
 automated judges disagree with developers, and headline numbers travel further than the caveats attached to them. My
 recent work attacks this from three directions: surveying and structuring the
-[LLM-as-a-judge](/publication/2026-llm-as-a-judge-se) literature for SE, measuring
-[data leakage](/publication/2025-lessleak-bench) across the benchmarks the field relies on, and co-building
+[LLM-as-a-judge]({{ base_path }}/publication/2026-llm-as-a-judge-se) literature for SE, measuring
+[data leakage]({{ base_path }}/publication/2025-lessleak-bench) across the benchmarks the field relies on, and co-building
 [BigCodeBench](https://github.com/bigcode-project/bigcodebench) as an evaluation that is hard to game.
 
 ## Research interests
@@ -29,7 +31,7 @@ recent work attacks this from three directions: surveying and structuring the
 
 ## Selected publications
 
-A full list is on the [publications page](/publications/); these are the ones I would point at first.
+A full list is on the [publications page]({{ base_path }}/publications/); these are the ones I would point at first.
 
 - **LLM-as-a-Judge for Software Engineering: Literature Review, Vision, and the Road Ahead**<br>
   *ACM Transactions on Software Engineering and Methodology (TOSEM)*, 2026

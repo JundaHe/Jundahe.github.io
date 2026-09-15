@@ -30,3 +30,5 @@ jobs:
         run: bundle exec jekyll build --strict_front_matter
         env:
           JEKYLL_ENV: production
+          # 让 jekyll-github-metadata 知道仓库名，从而像线上一样自动推导 baseurl。
+          PAGES_REPO_NWO: ${{ github.repository }}
