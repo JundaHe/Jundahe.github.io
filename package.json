@@ -1,0 +1,40 @@
+{
+  "name": "jundahe-github-io",
+  "version": "0.8.1.1",
+  "description": "Build scripts for the Jekyll theme assets (inherited from academicpages / Minimal Mistakes)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JundaHe/JundaHe.github.io"
+  },
+  "keywords": [
+    "jekyll",
+    "theme",
+    "minimal"
+  ],
+  "contributors": [
+    "Michael Rose",
+    "Robert Zupko"
+  ],
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/JundaHe/JundaHe.github.io/issues"
+  },
+  "homepage": "https://jundahe.github.io",
+  "engines": {
+    "node": ">= 0.10.0"
+  },
+  "dependencies": {
+    "jquery": "^3.7.1",
+    "plotly.js-dist-min": "^3.6.0"
+  },
+  "devDependencies": {
+    "jslint": "^0.12.1",
+    "onchange": "^7.1.0",
+    "uglify-js": "^3.19.3"
+  },
+  "scripts": {
+    "uglify": "uglifyjs node_modules/jquery/dist/jquery.min.js assets/js/plugins/jquery.greedy-navigation.js assets/js/_main.js assets/js/theme.js -c -m -o assets/js/main.min.js",
+    "watch:js": "onchange \"assets/js/**/*.js\" -e \"assets/js/main.min.js\" -- npm run build:js",
+    "build:js": "npm run uglify"
+  }
+}

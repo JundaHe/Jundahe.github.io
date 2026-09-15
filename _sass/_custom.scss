@@ -1,0 +1,291 @@
+@charset "UTF-8";
+/* ==========================================================================
+   个人定制样式
+   在 academicpages 默认主题之上做的调整，目的只有两个：读起来舒服、看起来干净。
+   全部走主题的 CSS 变量，这样浅色/深色两套配色都能跟着变。
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   配色微调
+   默认主题的正文链接是 #52adc8，在白底上对比度偏低（正文里一多就发灰）；
+   深色模式的底色 #474747 是一块中性灰，长文看着闷。这里两边都重新定一遍。
+   -------------------------------------------------------------------------- */
+:root {
+  --global-link-color         : #1f6f8b;
+  --global-link-color-hover   : #134c60;
+  --global-link-color-visited : #1f6f8b;
+  --global-text-color         : #2b2f33;
+  --global-border-color       : #e7e9eb;
+
+  /* 自己加的语义色，下面的排版规则用 */
+  --accent-muted              : #6b7378;
+  --rule-color                : #e7e9eb;
+  --chip-bg                   : #f4f6f7;
+}
+
+html[data-theme="dark"] {
+  --global-bg-color           : #16181c;
+  --global-footer-bg-color    : #16181c;
+  --global-link-color         : #6fc3dd;
+  --global-link-color-hover   : #a5dced;
+  --global-link-color-visited : #6fc3dd;
+  --global-text-color         : #e4e6e8;
+  --global-text-color-light   : #9aa3a9;
+  --global-border-color       : #2c3036;
+  --global-dark-border-color  : #3a3f46;
+  --global-code-background-color : #1f2228;
+  --global-code-text-color    : #e4e6e8;
+
+  --accent-muted              : #9aa3a9;
+  --rule-color                : #2c3036;
+  --chip-bg                   : #22262c;
+}
+
+/* --------------------------------------------------------------------------
+   正文排版
+   -------------------------------------------------------------------------- */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page__content {
+  font-size: 1.05em;
+  line-height: 1.7;
+
+  p, li {
+    /* 学术主页大多是长段落，正文宽度不设上限会散掉 */
+    max-width: 46em;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  h2 {
+    margin-top: 2.2em;
+    margin-bottom: 0.7em;
+    padding-bottom: 0.3em;
+    font-size: 1.35em;
+    border-bottom: 1px solid var(--rule-color);
+  }
+
+  h3 {
+    margin-top: 1.8em;
+    margin-bottom: 0.5em;
+    font-size: 1.1em;
+  }
+
+  /* 模板默认给标题加了下划线链接色，锚点图标够了 */
+  a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+
+    &:hover {
+      border-bottom-color: currentColor;
+    }
+  }
+
+  ul {
+    li {
+      margin-bottom: 0.4em;
+    }
+  }
+}
+
+.page__title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border-bottom: none;
+}
+
+/* --------------------------------------------------------------------------
+   顶栏
+   -------------------------------------------------------------------------- */
+.masthead {
+  border-bottom: 1px solid var(--rule-color);
+  box-shadow: none;
+
+  .site-title {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .greedy-nav a {
+    font-size: 0.9em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   左侧作者栏
+   -------------------------------------------------------------------------- */
+.author__avatar img {
+  border-radius: 50%;
+  border: 1px solid var(--rule-color);
+  max-width: 180px;
+}
+
+.author__name {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.author__bio {
+  color: var(--accent-muted);
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
+.author__urls-wrapper {
+  li {
+    font-size: 0.85em;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.sidebar {
+  /* 默认在窄屏下有条竖线，去掉更利落 */
+  border-right: none;
+}
+
+/* --------------------------------------------------------------------------
+   论文列表（_pages/publications.html 用的 class）
+   -------------------------------------------------------------------------- */
+.pub-scholar-note {
+  color: var(--accent-muted);
+  font-size: 0.9em;
+  margin-bottom: 2em;
+}
+
+.pub-section {
+  margin-top: 2.4em;
+  margin-bottom: 1em;
+  padding-bottom: 0.35em;
+  font-size: 1.05em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-muted);
+  border-bottom: 1px solid var(--rule-color);
+}
+
+.pub-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-item {
+  margin: 0 0 1.9em 0;
+  padding: 0;
+  max-width: 48em;
+}
+
+.pub-title {
+  font-size: 1.02em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.25em;
+
+  a {
+    color: var(--global-text-color);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+
+    &:hover {
+      color: var(--global-link-color);
+      border-bottom-color: currentColor;
+    }
+  }
+}
+
+.pub-authors {
+  font-size: 0.92em;
+  line-height: 1.5;
+  color: var(--accent-muted);
+
+  strong {
+    color: var(--global-text-color);
+    font-weight: 600;
+  }
+}
+
+.pub-venue {
+  font-size: 0.9em;
+  font-style: italic;
+  color: var(--accent-muted);
+  margin-top: 0.1em;
+}
+
+.pub-award {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0.1em 0.5em;
+  font-size: 0.85em;
+  font-style: normal;
+  font-weight: 600;
+  border-radius: 3px;
+  background: var(--chip-bg);
+  color: var(--global-link-color);
+}
+
+.pub-links {
+  margin-top: 0.45em;
+  font-size: 0.85em;
+
+  a {
+    display: inline-block;
+    margin-right: 0.4em;
+    padding: 0.12em 0.6em;
+    border-radius: 3px;
+    background: var(--chip-bg);
+    color: var(--global-link-color);
+    text-decoration: none;
+    transition: none;
+
+    &:hover {
+      background: var(--global-link-color);
+      color: var(--global-bg-color);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   页脚
+   -------------------------------------------------------------------------- */
+.page__footer {
+  border-top: 1px solid var(--rule-color);
+
+  footer {
+    font-size: 0.85em;
+    color: var(--accent-muted);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   两处模板行为的修正
+   -------------------------------------------------------------------------- */
+
+/* 模板把页脚 position: fixed 钉在视口底部，再用 body 的 9em 下内边距给它让位，
+   于是每一屏都被页脚横条占掉一块。学术主页内容本来就不长，放回正常文档流更干净。 */
+body {
+  padding-bottom: 0;
+}
+
+.page__footer {
+  position: static;
+  margin-top: 4em;
+}
+
+/* 侧边栏的链接是 white-space: nowrap，碰上 "Singapore Management University"
+   这种长机构名会被直接截断，改成允许换行。 */
+.author__urls-wrapper .author__urls li {
+  white-space: normal;
+  line-height: 1.45;
+  margin-bottom: 0.35em;
+}

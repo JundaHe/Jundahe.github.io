@@ -1,0 +1,7 @@
+# 顶部导航。顺序即展示顺序；删掉某条只是不再出现在导航里，页面本身仍然可访问。
+main:
+  - title: "Publications"
+    url: /publications/
+
+  - title: "CV"
+    url: /cv/
