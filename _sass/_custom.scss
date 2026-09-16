@@ -289,3 +289,25 @@ body {
   line-height: 1.45;
   margin-bottom: 0.35em;
 }
+
+/* --------------------------------------------------------------------------
+   CV 页顶部的下载按钮
+   -------------------------------------------------------------------------- */
+.cv-download {
+  margin: 0 0 1.75em;
+
+  .btn {
+    background-color: var(--global-link-color);
+    font-size: 0.85em;
+    letter-spacing: 0.02em;
+
+    &:hover,
+    &:focus {
+      background-color: var(--global-text-color);
+    }
+
+    .fa-file-pdf {
+      margin-right: 0.35em;
+    }
+  }
+}

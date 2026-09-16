@@ -21,7 +21,8 @@ author:
   avatar           : "profile.svg"
   name             : "Junda He"
   pronouns         :
-  bio              : "PhD candidate in Computer Science. I work on AI for software engineering — making LLM-based agents and their evaluation trustworthy."
+  bio              : "Ph.D. candidate and research engineer. I work on evaluating LLMs and agents, and on making LLM-based software engineering tools trustworthy."
+  cv               : "/files/Junda-He-CV.pdf"
   location         : "Singapore"
   employer         : "Singapore Management University"
   uri              :

@@ -7,7 +7,7 @@ excerpt: "A code generation benchmark built around realistic tasks that require 
 date: 2025-04-24
 venue: "International Conference on Learning Representations (ICLR)"
 venue_short: "ICLR"
-authors: "Terry Yue Zhuo, Minh Chien Vu, Jenny Chim, Han Hu, Wenhao Yu, Ratnadira Widyasari, Imam Nur Bani Yusuf, Haolan Zhan, Junda He, et al."
+authors: "Terry Yue Zhuo, Minh Chien Vu, Jenny Chim, Han Hu, Wenhao Yu, Ratnadira Widyasari, Imam Nur Bani Yusuf, Haolan Zhan, Junda He, and others"
 arxiv: "https://arxiv.org/abs/2406.15877"
 code: "https://github.com/bigcode-project/bigcodebench"
 ---
