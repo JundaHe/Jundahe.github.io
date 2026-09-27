@@ -7,7 +7,8 @@
 {% assign vtype = post.venue_type | default: "other" %}
 {% capture me_bold %}<strong>{{ site.author.name }}</strong>{% endcapture %}
 {% assign body_text = post.content | strip_html | strip %}
-<li class="pub-item" id="{{ post.key | default: post.slug }}">
+{% capture search_text %}{{ post.title }} {{ post.authors }} {{ post.venue }} {{ post.venue_short }} {{ post.date | date: "%Y" }}{% endcapture %}
+<li class="pub-item" id="{{ post.key | default: post.slug }}" data-category="{{ post.category }}" data-type="{{ vtype }}" data-search="{{ search_text | strip_newlines | downcase | escape }}">
   <div class="pub-badge pub-badge--{{ vtype }}">
     <span class="pub-badge__venue">{{ post.venue_short | default: vtype }}</span>
     <span class="pub-badge__year">{{ post.date | date: "%Y" }}</span>

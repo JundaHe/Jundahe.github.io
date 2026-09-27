@@ -16,17 +16,22 @@ bundle exec jekyll serve -l -H localhost
 
 | 想改什么 | 改哪个文件 |
 | --- | --- |
-| 姓名、邮箱、各种档案链接、侧边栏简介 | `_config.yml` 里的 `author` 段 |
-| 首页正文（自我介绍） | `_pages/about.md` |
+| 姓名、邮箱、各种档案链接 | `_config.yml` 里的 `author` 段 |
+| 首页顶部大标题区（身份、一句话介绍、单位、导师、头像旁的两个小标签） | `_pages/about.md` 的 front matter（`hero_*`） |
+| 首页 About 正文 | `_pages/about.md` 的正文 |
 | 首页 News | `_data/news.yml`（新的放最上面，首页显示前 6 条） |
 | 首页研究方向卡片 | `_data/research.yml` |
 | 首页精选论文 | 在论文的 front matter 里加 `selected: true` |
 | 论文条目 | `_publications/` 下每篇一个 Markdown 文件 |
 | CV（学历、经费、奖项、报告、教学、服务、经历、软件） | `_data/cv.yml`，`_pages/cv.md` 只负责排版 |
+| 页面布局 | 首页 `_layouts/home.html`（各节在 `_includes/home/`），其他页面 `_layouts/page.html` |
 | 论文条目的样式（首页、论文页、CV 共用） | `_includes/pub-item.html` |
+| 论文页的筛选 / 搜索 | `assets/js/pub-filter.js` |
 | 顶部导航 | `_data/navigation.yml` |
-| 配色和排版 | `_sass/_custom.scss`（浅色/深色两套 CSS 变量都在文件开头） |
+| 配色和排版 | `_sass/_custom.scss`（浅色/深色两套颜色变量都在文件开头） |
 | 头像 | 覆盖 `images/profile.svg`，或换成 jpg 后同步改 `_config.yml` 的 `author.avatar` |
+
+网站默认浅色显示（不跟随系统深色模式），访客可以用右上角按钮切换，见 `_includes/head/custom.html`。
 
 ## 加一篇论文
 

@@ -1,6 +1,8 @@
 <!-- start custom footer snippets -->
 
-<!-- Support for MathJax -->
+{% if site.mathjax %}
+<!-- Support for MathJax（_config.yml 里 mathjax: true 时才加载） -->
 <script id="MathJax-script" defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
+{% endif %}
 
 <!-- end custom footer snippets -->

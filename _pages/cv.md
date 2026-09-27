@@ -1,8 +1,9 @@
 ---
-layout: archive
-title: "CV"
+layout: page
+title: "Curriculum Vitae"
 permalink: /cv/
-author_profile: true
+eyebrow: "CV"
+subtitle: "Ph.D. Candidate in Computer Science, School of Computing and Information Systems, Singapore Management University."
 ---
 
 {% include base_path %}
@@ -13,10 +14,18 @@ author_profile: true
   平时只改数据文件，不用碰这里。
 {% endcomment %}
 
-<p class="section-note">
-  Ph.D. Candidate in Computer Science, School of Computing and Information Systems, Singapore Management University.
-  Contact: <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-</p>
+<nav class="jump-nav" aria-label="CV sections">
+  <a href="#education">Education</a>
+  <a href="#publications">Publications</a>
+  <a href="#grants">Funding</a>
+  <a href="#awards">Awards</a>
+  <a href="#talks">Talks</a>
+  <a href="#teaching">Teaching</a>
+  <a href="#experience">Experience</a>
+  <a href="#service">Service</a>
+  <a href="#software">Software</a>
+  <a href="mailto:{{ site.author.email }}" class="jump-nav__mail"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Contact</a>
+</nav>
 
 <h2 id="education">Education</h2>
 <ul class="cv-list">

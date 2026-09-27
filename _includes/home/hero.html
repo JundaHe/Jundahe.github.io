@@ -1,0 +1,37 @@
+{% assign author = site.author %}
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="wrap hero__inner">
+    <div class="hero__text">
+      <p class="hero__eyebrow"><span class="pulse-dot" aria-hidden="true"></span>{{ page.hero_role | default: "Ph.D. Candidate" }}</p>
+      <h1 class="hero__name">{{ author.name }}</h1>
+      <p class="hero__lead">{{ page.hero_lead | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      <ul class="hero__facts">
+        {% if page.hero_affiliation %}<li><i class="fa-solid fa-building-columns" aria-hidden="true"></i>{{ page.hero_affiliation }}</li>{% endif %}
+        {% if page.hero_advisor %}<li><i class="fa-solid fa-user-graduate" aria-hidden="true"></i>{{ page.hero_advisor | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endif %}
+        {% if author.location %}<li><i class="fa-solid fa-location-dot" aria-hidden="true"></i>{{ author.location }}</li>{% endif %}
+      </ul>
+      <div class="hero__actions">
+        <a class="button button--primary" href="{{ base_path }}/publications/"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Publications</a>
+        <a class="button button--ghost" href="{{ base_path }}/cv/"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> CV</a>
+        <span class="hero__social">
+          {% if author.email %}<a class="icon-button" href="mailto:{{ author.email }}" aria-label="Email" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>{% endif %}
+          {% if author.googlescholar %}<a class="icon-button" href="{{ author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>{% endif %}
+          {% if author.github %}<a class="icon-button" href="https://github.com/{{ author.github }}" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>{% endif %}
+          {% if author.linkedin %}<a class="icon-button" href="https://www.linkedin.com/in/{{ author.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>{% endif %}
+        </span>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <div class="avatar-ring">
+        {% if author.avatar contains "://" %}{% assign avatar_src = author.avatar %}{% else %}{% assign avatar_src = author.avatar | prepend: "/images/" | prepend: base_path %}{% endif %}
+        <img src="{{ avatar_src }}" alt="{{ author.name }}" fetchpriority="high" width="260" height="260">
+      </div>
+      {% if page.hero_badges %}
+        {% for b in page.hero_badges %}
+          <span class="float-badge float-badge--{{ forloop.index }}"><i class="{{ b.icon }}" aria-hidden="true"></i>{{ b.text }}</span>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
