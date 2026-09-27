@@ -2,6 +2,9 @@
 title: "LessLeak-Bench: A First Investigation of Data Leakage in LLMs Across 83 Software Engineering Benchmarks"
 collection: publications
 category: preprints
+key: P2
+venue_type: preprint
+short: "LessLeak-Bench"
 permalink: /publication/2025-lessleak-bench
 excerpt: "A large-scale measurement of how much of 83 SE benchmarks already appears in LLM pre-training data — and a leakage-filtered version of those benchmarks."
 date: 2025-02-10

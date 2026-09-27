@@ -1,0 +1,22 @@
+# 首页「Research」卡片。pubs 填论文 front matter 里的 key（与 CV 的 [F#]/[C#]/[P#] 编号一致），
+# 会自动渲染成指向论文页面的小标签。icon 是 Font Awesome 6 的 class。
+- title: "LLM-as-a-Judge & reliable automated evaluation"
+  icon: "fa-solid fa-scale-balanced"
+  text: "How LLMs are used to judge software artifacts — and what it would take for their verdicts to be trustworthy."
+  pubs: [F1]
+- title: "Testing & securing reinforcement-learning agents"
+  icon: "fa-solid fa-robot"
+  text: "Curiosity-driven and self-referential differential testing for deep-RL and sequential decision-making systems; runtime safety shields, safety-violation search, and backdoors in offline RL data."
+  pubs: [F5, F2, C1, C8, C13]
+- title: "LLM agents for software engineering"
+  icon: "fa-solid fa-people-group"
+  text: "A literature review and vision for LLM-based multi-agent systems in SE, and chaos engineering for agent systems."
+  pubs: [F3, C6]
+- title: "Benchmarks & evaluation for code LLMs"
+  icon: "fa-solid fa-chart-simple"
+  text: "BigCodeBench, whose public leaderboard covers 160+ models; a critical assessment of SE benchmarks; reference-free evaluation; and data leakage across 83 SE benchmarks."
+  pubs: [C10, C9, C5, P2]
+- title: "Representation learning for developer content"
+  icon: "fa-solid fa-layer-group"
+  text: "Pre-trained models for Stack Overflow posts — tag recommendation and a systematic study of post representations."
+  pubs: [F7, F4, F6]

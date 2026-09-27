@@ -1,0 +1,8 @@
+{% assign n_first = site.publications | where: "category", "first" %}
+{% assign n_journal = site.publications | where: "venue_type", "journal" %}
+<div class="stats">
+  <div class="stat stat--indigo"><span class="stat__num">{{ site.publications.size }}</span><span class="stat__label">publications</span></div>
+  <div class="stat stat--violet"><span class="stat__num">{{ n_first.size }}</span><span class="stat__label">first-authored</span></div>
+  <div class="stat stat--sky"><span class="stat__num">{{ n_journal.size }}</span><span class="stat__label">journal articles</span></div>
+  <div class="stat stat--emerald"><span class="stat__num">160+</span><span class="stat__label">models on the BigCodeBench leaderboard</span></div>
+</div>

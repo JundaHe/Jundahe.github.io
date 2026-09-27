@@ -1,61 +1,61 @@
 ---
-layout: archive
+layout: page
 title: "Publications"
 permalink: /publications/
-author_profile: true
+eyebrow: "Research output"
+subtitle: "Papers on trustworthy LLMs and AI agents — evaluation, testing, and AI for software engineering. Grouped as in my CV."
 ---
 
 {% include base_path %}
 
-{% if site.author.googlescholar %}
-  <p class="pub-scholar-note">
-    A full and continuously updated list is on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.
-  </p>
-{% endif %}
-
 {% comment %}
-  自己渲染列表，不走模板的 archive-single.html：那个 include 会输出
-  "Published in ... / Recommended citation: ..." 这种啰嗦的格式。这里按
-  标题 / 作者 / 会议年份 / 链接 四行排，作者里把站主名字加粗。
+  每一条的样式在 _includes/pub-item.html 里，首页和 CV 页共用。
+  上面的筛选栏靠 assets/js/pub-filter.js；没有 JS 时筛选栏整体隐藏，列表照常显示。
 {% endcomment %}
+
+<div class="pub-toolbar" id="pub-toolbar" hidden>
+  <div class="pub-toolbar__row">
+    <div class="chip-group" role="group" aria-label="Filter by authorship">
+      <button type="button" class="chip is-active" data-filter="category" data-value="all">All</button>
+      {% for category in site.publication_category %}
+        <button type="button" class="chip" data-filter="category" data-value="{{ category[0] }}">{{ category[1].title }}</button>
+      {% endfor %}
+    </div>
+    <div class="chip-group" role="group" aria-label="Filter by venue type">
+      <button type="button" class="chip chip--journal" data-filter="type" data-value="journal">Journal</button>
+      <button type="button" class="chip chip--conference" data-filter="type" data-value="conference">Conference</button>
+      <button type="button" class="chip chip--preprint" data-filter="type" data-value="preprint">Preprint</button>
+    </div>
+  </div>
+  <div class="pub-toolbar__row">
+    <label class="search">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" id="pub-search" placeholder="Search title, author, venue or year" aria-label="Search publications">
+    </label>
+    <span class="pub-toolbar__count" id="pub-count" aria-live="polite"></span>
+  </div>
+</div>
 
 {% for category in site.publication_category %}
   {% assign posts_in_category = site.publications | where: "category", category[0] | sort: "date" | reverse %}
   {% if posts_in_category.size > 0 %}
-    <h2 class="pub-section">{{ category[1].title }}</h2>
-    <ul class="pub-list">
-      {% for post in posts_in_category %}
-        <li class="pub-item">
-          <div class="pub-title">
-            {% if post.paperurl %}
-              <a href="{{ post.paperurl }}">{{ post.title }}</a>
-            {% elsif post.arxiv %}
-              <a href="{{ post.arxiv }}">{{ post.title }}</a>
-            {% else %}
-              {{ post.title }}
-            {% endif %}
-          </div>
-
-          {% if post.authors %}
-            {% capture me_bold %}<strong>{{ site.author.name }}</strong>{% endcapture %}
-            <div class="pub-authors">{{ post.authors | replace: site.author.name, me_bold }}</div>
-          {% endif %}
-
-          <div class="pub-venue">
-            {{ post.venue }}{% if post.venue %}, {% endif %}{{ post.date | date: "%Y" }}
-            {% if post.award %}<span class="pub-award">{{ post.award }}</span>{% endif %}
-          </div>
-
-          <div class="pub-links">
-            <a href="{{ base_path }}{{ post.url }}">Abstract</a>
-            {% if post.paperurl %}<a href="{{ post.paperurl }}">Publisher</a>{% endif %}
-            {% if post.arxiv %}<a href="{{ post.arxiv }}">arXiv</a>{% endif %}
-            {% if post.code %}<a href="{{ post.code }}">Code</a>{% endif %}
-            {% if post.slidesurl %}<a href="{{ post.slidesurl }}">Slides</a>{% endif %}
-            {% if post.bibtexurl %}<a href="{{ post.bibtexurl }}">BibTeX</a>{% endif %}
-          </div>
-        </li>
-      {% endfor %}
-    </ul>
+    <section class="pub-group" data-group="{{ category[0] }}">
+      <h2 class="pub-section" id="{{ category[0] }}">
+        {{ category[1].title }} <span class="pub-section__count">{{ posts_in_category.size }}</span>
+      </h2>
+      <ul class="pub-list">
+        {% for post in posts_in_category %}
+          {% include pub-item.html post=post %}
+        {% endfor %}
+      </ul>
+    </section>
   {% endif %}
 {% endfor %}
+
+<p class="pub-empty" id="pub-empty" hidden>No papers match the current filters.</p>
+
+{% if site.author.googlescholar %}
+  <p class="section-note">Citation counts are on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
+{% endif %}
+
+<script src="{{ base_path }}/assets/js/pub-filter.js" defer></script>

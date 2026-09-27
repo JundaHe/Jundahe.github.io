@@ -1,0 +1,30 @@
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Research</p>
+      <h2 class="section-title">What I work on</h2>
+      <p class="section-sub">Five threads, one goal: AI systems whose behaviour we can measure, test, and trust.</p>
+    </div>
+    <div class="research-grid">
+      {% for theme in site.data.research %}
+        <article class="research-card research-card--{{ forloop.index }}">
+          <div class="research-card__icon"><i class="{{ theme.icon }}" aria-hidden="true"></i></div>
+          <h3 class="research-card__title">{{ theme.title }}</h3>
+          <p class="research-card__text">{{ theme.text }}</p>
+          {% if theme.pubs %}
+            <div class="research-card__pubs">
+              {% for key in theme.pubs %}
+                {% assign p = site.publications | where: "key", key | first %}
+                {% if p %}
+                  {% capture p_body %}{{ p.content | strip_html | strip }}{% endcapture %}
+                  {% if p_body != "" %}{% assign p_href = base_path | append: p.url %}{% else %}{% assign p_href = base_path | append: "/publications/#" | append: p.key %}{% endif %}
+                  <a class="tag" href="{{ p_href }}" title="{{ p.title | escape }}">{% if p.short %}{{ p.short }}{% else %}{{ p.venue_short }} {{ p.date | date: "%Y" }}{% endif %}</a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+# 首页 News 列表，新的放最上面。date 是展示用的字符串；text 支持 Markdown。
+# 首页默认只展示前 6 条（见 _pages/about.md 里的 limit）。
+- date: "2026"
+  text: "Our paper *Learning from the Test: Self-Referential Differential Testing for Deep RL Agents* will appear at **ISSTA 2026**."
+- date: "2026"
+  text: "*LLM-as-a-Judge for Software Engineering: Literature Review, Vision, and the Road Ahead* is published in **TOSEM**."
+- date: "2026"
+  text: "Two co-authored papers at **ASE 2026** (reference-free evaluation for binary reverse engineering; AgentChaos) and one at **FSE 2026**."
+- date: "2025.11"
+  text: "Invited talk at Korea University, Seoul: *From Code to Courtroom: LLMs as the New Software Judges*."
+- date: "2025.10"
+  text: "Invited talk at Osaka University: *When LLMs Judge Software: Toward Trustworthy Automated Evaluation*."
+- date: "2025"
+  text: "Received the SMU **PhD Research Excellence Award** and was named to the **SCIS Dean's List**."

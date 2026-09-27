@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{% comment %}
+  首页布局：全宽，没有左侧栏。
+  顶部 hero 的文字来自 _pages/about.md 的 front matter（hero_lead），
+  "About" 一节的正文就是 about.md 的 Markdown 内容，其余几节在 _includes/home/ 里。
+{% endcomment %}
+{% include base_path %}
+
+<main class="site-main home" role="main">
+  {% include home/hero.html %}
+
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="section-head">
+        <p class="eyebrow">About</p>
+        <h2 class="section-title">Hello, I'm {{ site.author.name | split: " " | first }}.</h2>
+      </div>
+      <div class="about__body">
+        <div class="prose">
+          {{ content }}
+        </div>
+        {% include home/stats.html %}
+      </div>
+    </div>
+  </section>
+
+  {% include home/news.html %}
+  {% include home/research.html %}
+  {% include home/selected.html %}
+  {% include home/contact.html %}
+</main>

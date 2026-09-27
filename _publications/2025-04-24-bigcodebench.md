@@ -1,7 +1,11 @@
 ---
 title: "BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions"
 collection: publications
-category: conferences
+category: collab
+key: C10
+venue_type: conference
+selected: true
+short: "BigCodeBench"
 permalink: /publication/2025-bigcodebench
 excerpt: "A code generation benchmark built around realistic tasks that require composing many library function calls under complex instructions — much harder to game than short, self-contained problems."
 date: 2025-04-24
@@ -19,3 +23,7 @@ across many libraries, driven by instructions with several interacting constrain
 The benchmark ships with rigorous test-based evaluation and a split that separates instruction following from raw
 synthesis ability. The gap it exposes between frontier models and human performance is substantially wider than on
 earlier benchmarks — the tasks reward actually understanding an API surface rather than recalling a snippet.
+
+BigCodeBench has since become a standard evaluation for code LLMs: its public leaderboard covers 160+ models, it is
+used to evaluate Qwen2.5-Coder, CodeGeeX4 and Seed-Coder, and it is built into AI2 OLMES, NVIDIA NeMo-Skills and
+OpenCompass.
