@@ -1,7 +1,11 @@
 ---
 title: "LLM-as-a-Judge for Software Engineering: Literature Review, Vision, and the Road Ahead"
 collection: publications
-category: manuscripts
+category: first
+key: F1
+venue_type: journal
+selected: true
+short: "LLM-as-a-Judge for SE"
 permalink: /publication/2026-llm-as-a-judge-se
 excerpt: "LLMs are increasingly used to grade the artifacts other LLMs produce. We review how SE research actually uses this paradigm, where it breaks, and what a trustworthy version would require."
 date: 2026-01-01

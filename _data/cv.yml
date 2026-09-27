@@ -1,0 +1,103 @@
+# CV 页面（_pages/cv.md）的数据。每一段都是列表，顺序即展示顺序。
+# 文本字段支持 Markdown（会经过 markdownify）。
+
+education:
+  - dates: "2022.08 – Present"
+    degree: "Ph.D., Computer Science"
+    institution: "Singapore Management University, Singapore"
+    details: "School of Computing and Information Systems · Advisor: [Prof. David Lo](http://www.mysmu.edu/faculty/davidlo/)"
+  - dates: "2019.09 – 2020.12"
+    degree: "M.Sc., Software Engineering"
+    honours: "Distinction"
+    institution: "University College London, United Kingdom"
+    details: "Department of Computer Science"
+  - dates: "2016.09 – 2019.06"
+    degree: "B.Sc., Computer Science"
+    honours: "First Class Honours"
+    institution: "University College London, United Kingdom"
+    details: "Department of Computer Science"
+
+experience:
+  - role: "Research Engineer"
+    org: "Singapore Management University"
+    details: "AI for software engineering: LLM-based agents, benchmark construction, and evaluation methodology."
+  - role: "Research Assistant"
+    org: "China Academy of Industrial Internet"
+  - role: "Software Engineer"
+    org: "iCarbonX"
+
+grants:
+  - dates: "2023 – 2025"
+    title: "TitanCA: Vulnerability Detection using Large Code Models"
+    details: "Government Technology Agency (GovTech), Singapore — total award over SGD $3.8M"
+
+awards:
+  - year: "2025"
+    title: "PhD Research Excellence Award"
+    org: "Singapore Management University"
+  - year: "2025"
+    title: "SCIS Dean's List"
+    org: "Singapore Management University"
+  - year: "2024, 2025"
+    title: "SMU Presidential Doctoral Fellowship"
+    org: "Singapore Management University"
+  - year: "2024"
+    title: "ACM SIGSOFT CAPS Travel Fund"
+    org: "ACM SIGSOFT"
+
+talks:
+  - date: "2025.11"
+    title: "From Code to Courtroom: LLMs as the New Software Judges"
+    venue: "Workshop on the Next Generation of CodeLLMs and Their Applications, Korea University, Seoul"
+    host: "Prof. Dongsun Kim"
+  - date: "2025.10"
+    title: "When LLMs Judge Software: Toward Trustworthy Automated Evaluation"
+    venue: "Lab seminar, Osaka University, Japan"
+    host: "Prof. Raula Gaikovina Kula"
+
+teaching:
+  - date: "2026.01"
+    role: "Course Development"
+    institution: "Singapore Management University, Singapore"
+    details: "CS706: Software Mining and Analysis — contributed to course design discussions with Prof. David Lo and prepared lecture slides"
+  - date: "2023.10"
+    role: "Course Development"
+    institution: "North Carolina State University, USA"
+    details: "CSC791 (graduate special topics): designed laboratory exercises and instructional materials for the course"
+
+service:
+  - label: "Committees"
+    items:
+      - "Junior Program Committee, **MSR** 2026, 2024 *(Technical Track)*"
+      - "Shadow Program Committee, **ICSE** 2025 *(Research Track)*"
+  - label: "Conference reviewer"
+    items:
+      - "**AAAI** 2027"
+      - "**ACL** 2025"
+      - "**ICLR** 2027"
+      - "**UIST** 2025"
+  - label: "Journal reviewer"
+    items:
+      - "**TSE** *(Distinguished Reviewer)*"
+      - "**TOSEM**"
+      - "**EMSE**"
+      - "**TIST**"
+      - "**Machine Learning**"
+      - "**Neurocomputing**"
+      - "**CACM**"
+      - "**JSS**"
+      - "**Automated Software Engineering**"
+  - label: "Sub-reviewer"
+    items:
+      - "**ICSE** 2022–2024"
+      - "**ASE** 2022–2025"
+      - "**FSE** 2023–2024"
+      - "**SANER** 2023"
+
+software:
+  - name: "BigCodeBench"
+    url: "https://github.com/bigcode-project/bigcodebench"
+    details: "Code generation benchmark with diverse function calls and complex instructions (co-author, ICLR 2025). Public leaderboard of 160+ models; built into AI2 OLMES, NVIDIA NeMo-Skills and OpenCompass."
+  - name: "PTM4Tag"
+    url: "https://github.com/soarsmu/PTM4Tag"
+    details: "Pre-trained-model tag recommendation for Stack Overflow posts."

@@ -1,7 +1,10 @@
 ---
 title: "PTM4Tag+: Tag Recommendation of Stack Overflow Posts with Pre-trained Models"
 collection: publications
-category: manuscripts
+category: first
+key: F4
+venue_type: journal
+short: "PTM4Tag+"
 permalink: /publication/2025-ptm4tag-plus
 excerpt: "An extended study of tag recommendation for Stack Overflow posts using a triplet of independent pre-trained models over a post's title, description, and code."
 date: 2025-01-20

@@ -6,7 +6,7 @@ site_theme               : "default"
 title                    : "Junda He"
 title_separator          : "·"
 name                     : &name "Junda He"
-description              : &description "PhD candidate at Singapore Management University, working on AI for software engineering."
+description              : &description "Ph.D. candidate at Singapore Management University. I make LLMs and AI agents trustworthy enough to rely on — by evaluating them rigorously and testing them systematically."
 url                      : https://jundahe.github.io
 # baseurl 故意留空（不写 ""）：GitHub Pages 构建时 jekyll-github-metadata 会按仓库名自动填充——
 # 仓库叫 MyHomePage 时填 "/MyHomePage"，仓库改名为 JundaHe.github.io 后填 ""。
@@ -21,7 +21,7 @@ author:
   avatar           : "profile.svg"
   name             : "Junda He"
   pronouns         :
-  bio              : "PhD candidate in Computer Science. I work on AI for software engineering — making LLM-based agents and their evaluation trustworthy."
+  bio              : "Ph.D. Candidate in Computer Science. I make LLMs and AI agents trustworthy enough to rely on — by evaluating them rigorously and testing them systematically."
   location         : "Singapore"
   employer         : "Singapore Management University"
   uri              :
@@ -77,12 +77,13 @@ author:
   zhihu            :
 
 # ---------- 论文分类 ----------
-# publications.html 按这里的顺序分组；每篇论文用 front matter 的 category 归类。
+# publications.html / cv.md 按这里的顺序分组；每篇论文用 front matter 的 category 归类，
+# 与 CV 的 First-Authored [F#] / Collaborative [C#] / Preprints [P#] 三段一一对应。
 publication_category:
-  manuscripts:
-    title: 'Journal Articles'
-  conferences:
-    title: 'Conference Papers'
+  first:
+    title: 'First-Authored'
+  collab:
+    title: 'Collaborative'
   preprints:
     title: 'Preprints'
 

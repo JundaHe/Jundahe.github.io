@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: "Junda He"
-excerpt: "PhD candidate at Singapore Management University, working on AI for software engineering."
+excerpt: "Ph.D. candidate at Singapore Management University. I make LLMs and AI agents trustworthy enough to rely on — by evaluating them rigorously and testing them systematically."
 author_profile: true
 redirect_from:
   - /about/
@@ -10,45 +10,79 @@ redirect_from:
 
 {% include base_path %}
 
-I am a PhD candidate in Computer Science at the [School of Computing and Information Systems](https://scis.smu.edu.sg/),
-[Singapore Management University](https://www.smu.edu.sg/), advised by Prof. David Lo
-as part of the [SOAR](https://soarsmu.github.io/) group. Before SMU, I received an MSc in Software Engineering and a
-BSc in Computer Science from [UCL](https://www.ucl.ac.uk/).
+<p class="home-tagline">Ph.D. Candidate in Computer Science · Singapore Management University</p>
 
-My research is on **AI for software engineering**: I build LLM-based agents for software engineering tasks, and —
-increasingly — I work on the harder half of that problem, which is knowing whether they actually work. Benchmarks leak,
-automated judges disagree with developers, and headline numbers travel further than the caveats attached to them. My
-recent work attacks this from three directions: surveying and structuring the
-[LLM-as-a-judge]({{ base_path }}/publication/2026-llm-as-a-judge-se) literature for SE, measuring
-[data leakage]({{ base_path }}/publication/2025-lessleak-bench) across the benchmarks the field relies on, and co-building
-[BigCodeBench](https://github.com/bigcode-project/bigcodebench) as an evaluation that is hard to game.
+<p class="home-lead">
+  My research makes <strong>large language models and AI agents trustworthy enough to rely on</strong> —
+  by evaluating them rigorously and testing them systematically.
+</p>
 
-## Research interests
+I am a PhD candidate at the [School of Computing and Information Systems](https://scis.smu.edu.sg/),
+[Singapore Management University](https://www.smu.edu.sg/), advised by
+[Prof. David Lo](http://www.mysmu.edu/faculty/davidlo/) as part of the [SOAR](https://soarsmu.github.io/) group.
+Before SMU, I received an MSc in Software Engineering (Distinction) and a BSc in Computer Science
+(First Class Honours) from [University College London](https://www.ucl.ac.uk/).
 
-- **LLM-based agents for SE** — multi-agent systems, agent workflows, and where they break down on real software tasks
-- **Evaluation and benchmarking** — LLM-as-a-judge, benchmark contamination and data leakage, developer-aligned metrics
-- **Trustworthy AI for code** — reliability and robustness of models that write, review, and test software
+Benchmarks leak, automated judges disagree with developers, and learned agents fail in ways that ordinary tests never
+reach. I work on both halves of that problem: building evaluations — such as
+[LLM-as-a-judge]({{ base_path }}/publication/2026-llm-as-a-judge-se) and
+[BigCodeBench](https://github.com/bigcode-project/bigcodebench) — whose numbers can be trusted, and building testing
+techniques that find the failures of reinforcement-learning and LLM-based agents before users do.
+
+<div class="home-stats">
+  <div class="home-stat"><span class="home-stat__num">{{ site.publications.size }}</span><span class="home-stat__label">papers</span></div>
+  {% assign n_first = site.publications | where: "category", "first" %}
+  <div class="home-stat"><span class="home-stat__num">{{ n_first.size }}</span><span class="home-stat__label">first-authored</span></div>
+  <div class="home-stat"><span class="home-stat__num">160+</span><span class="home-stat__label">models on the BigCodeBench leaderboard</span></div>
+</div>
+
+## News
+
+<ul class="news-list">
+{% for item in site.data.news limit: 6 %}
+  <li class="news-item">
+    <span class="news-item__date">{{ item.date }}</span>
+    <span class="news-item__text">{{ item.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
+  </li>
+{% endfor %}
+</ul>
+
+## Research
+
+<div class="research-grid">
+{% for theme in site.data.research %}
+  <div class="research-card">
+    <div class="research-card__icon"><i class="{{ theme.icon }}" aria-hidden="true"></i></div>
+    <h3 class="research-card__title">{{ theme.title }}</h3>
+    <p class="research-card__text">{{ theme.text }}</p>
+    {% if theme.pubs %}
+      <div class="research-card__pubs">
+        {% for key in theme.pubs %}
+          {% assign p = site.publications | where: "key", key | first %}
+          {% if p %}
+            {% capture p_body %}{{ p.content | strip_html | strip }}{% endcapture %}
+            {% if p_body != "" %}{% assign p_href = base_path | append: p.url %}{% else %}{% assign p_href = base_path | append: "/publications/#" | append: p.key %}{% endif %}
+            <a class="research-card__pub" href="{{ p_href }}" title="{{ p.title | escape }}">{% if p.short %}{{ p.short }}{% else %}{{ p.venue_short }} {{ p.date | date: "%Y" }}{% endif %}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endfor %}
+</div>
 
 ## Selected publications
 
-A full list is on the [publications page]({{ base_path }}/publications/); these are the ones I would point at first.
+<p class="section-note">The papers I would point at first. The full list is on the <a href="{{ base_path }}/publications/">publications page</a>.</p>
 
-- **LLM-as-a-Judge for Software Engineering: Literature Review, Vision, and the Road Ahead**<br>
-  *ACM Transactions on Software Engineering and Methodology (TOSEM)*, 2026
-- **LLM-Based Multi-Agent Systems for Software Engineering: Literature Review, Vision and the Road Ahead**<br>
-  *ACM Transactions on Software Engineering and Methodology (TOSEM)*, 2025
-- **BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions**<br>
-  *International Conference on Learning Representations (ICLR)*, 2025
-- **Curiosity-Driven Testing for Sequential Decision-Making Process**<br>
-  *International Conference on Software Engineering (ICSE)*, 2024
-
-## Experience
-
-- **Research Engineer**, Singapore Management University
-- **Research Assistant**, China Academy of Industrial Internet
-- **Software Engineer**, iCarbonX
+{% assign selected = site.publications | where: "selected", true | sort: "date" | reverse %}
+<ul class="pub-list">
+{% for post in selected %}
+  {% include pub-item.html post=post %}
+{% endfor %}
+</ul>
 
 ## Contact
 
-The fastest way to reach me is email: <jundahe.2022@phdcs.smu.edu.sg>.
-I am always happy to talk about agent evaluation, benchmark design, or collaborations.
+The fastest way to reach me is email: <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>.
+I am always happy to talk about agent evaluation, testing AI systems, benchmark design, or collaborations.

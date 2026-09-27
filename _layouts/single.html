@@ -36,6 +36,22 @@ layout: default
         
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+        {% elsif page.collection == 'publications' %}
+          {% comment %}论文页：作者 + 出处 + 链接，样式见 _sass/_custom.scss 的 .pub-page-meta{% endcomment %}
+          {% capture me_bold %}<strong>{{ site.author.name }}</strong>{% endcapture %}
+          <div class="pub-page-meta">
+            {% if page.authors %}<div class="pub-authors">{{ page.authors | replace: site.author.name, me_bold }}</div>{% endif %}
+            <div class="pub-venue">{{ page.venue }}{% if page.venue %}, {% endif %}{{ page.date | date: "%Y" }}</div>
+            {% if page.paperurl or page.arxiv or page.code or page.slidesurl or page.bibtexurl %}
+              <div class="pub-links">
+                {% if page.paperurl %}<a href="{{ page.paperurl }}"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Paper</a>{% endif %}
+                {% if page.arxiv %}<a href="{{ page.arxiv }}"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>{% endif %}
+                {% if page.code %}<a href="{{ page.code }}"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>{% endif %}
+                {% if page.slidesurl %}<a href="{{ page.slidesurl }}"><i class="fa-solid fa-person-chalkboard" aria-hidden="true"></i> Slides</a>{% endif %}
+                {% if page.bibtexurl %}<a href="{{ page.bibtexurl }}"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> BibTeX</a>{% endif %}
+              </div>
+            {% endif %}
+          </div>
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date %}

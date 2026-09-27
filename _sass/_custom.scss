@@ -2,30 +2,41 @@
 /* ==========================================================================
    个人定制样式
    在 academicpages 默认主题之上做的调整，目的只有两个：读起来舒服、看起来干净。
-   全部走主题的 CSS 变量，这样浅色/深色两套配色都能跟着变。
+   全部走 CSS 变量，这样浅色/深色两套配色都能跟着变。
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   配色微调
-   默认主题的正文链接是 #52adc8，在白底上对比度偏低（正文里一多就发灰）；
-   深色模式的底色 #474747 是一块中性灰，长文看着闷。这里两边都重新定一遍。
+   配色
+   默认主题的正文链接是 #52adc8，在白底上对比度偏低；深色模式的底色 #474747
+   是一块中性灰，长文看着闷。这里两边都重新定一遍，另外加了一组自己的语义色。
    -------------------------------------------------------------------------- */
 :root {
   --global-link-color         : #1f6f8b;
   --global-link-color-hover   : #134c60;
   --global-link-color-visited : #1f6f8b;
-  --global-text-color         : #2b2f33;
+  --global-text-color         : #1f2328;
   --global-border-color       : #e7e9eb;
 
-  /* 自己加的语义色，下面的排版规则用 */
-  --accent-muted              : #6b7378;
+  --accent                    : #1f6f8b;
+  --accent-soft               : #e7f2f5;
+  --accent-muted              : #5f6b73;
   --rule-color                : #e7e9eb;
-  --chip-bg                   : #f4f6f7;
+  --chip-bg                   : #f3f5f6;
+  --card-bg                   : #fbfcfc;
+  --card-shadow               : 0 1px 2px rgba(16, 24, 32, 0.04), 0 4px 16px rgba(16, 24, 32, 0.06);
+
+  /* 论文徽章按类型上色：期刊 / 会议 / 预印本 */
+  --venue-journal             : #1f6f8b;
+  --venue-journal-bg          : #e7f2f5;
+  --venue-conference          : #6a45b0;
+  --venue-conference-bg       : #f1ecfa;
+  --venue-preprint            : #8a6412;
+  --venue-preprint-bg         : #faf3e3;
 }
 
 html[data-theme="dark"] {
-  --global-bg-color           : #16181c;
-  --global-footer-bg-color    : #16181c;
+  --global-bg-color           : #15171b;
+  --global-footer-bg-color    : #15171b;
   --global-link-color         : #6fc3dd;
   --global-link-color-hover   : #a5dced;
   --global-link-color-visited : #6fc3dd;
@@ -35,22 +46,69 @@ html[data-theme="dark"] {
   --global-dark-border-color  : #3a3f46;
   --global-code-background-color : #1f2228;
   --global-code-text-color    : #e4e6e8;
+  --global-masthead-link-color       : #c9ced3;
+  --global-masthead-link-color-hover : #6fc3dd;
 
+  --accent                    : #6fc3dd;
+  --accent-soft               : #1b2d34;
   --accent-muted              : #9aa3a9;
-  --rule-color                : #2c3036;
+  --rule-color                : #2a2e34;
   --chip-bg                   : #22262c;
+  --card-bg                   : #1b1e23;
+  --card-shadow               : 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.25);
+
+  --venue-journal             : #6fc3dd;
+  --venue-journal-bg          : #1b2d34;
+  --venue-conference          : #b9a0ee;
+  --venue-conference-bg       : #272036;
+  --venue-preprint            : #e2bb62;
+  --venue-preprint-bg         : #2d2718;
+}
+
+/* --------------------------------------------------------------------------
+   全局
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--global-text-color);
+}
+
+/* 顶栏是 position: fixed，锚点跳转时别让标题钻到顶栏下面 */
+[id] {
+  scroll-margin-top: 90px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 /* --------------------------------------------------------------------------
    正文排版
+   single 布局的正文在 .page__content 里，archive 布局（CV、Publications）在 .archive 里，
+   两边用同一套排版。
    -------------------------------------------------------------------------- */
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.page__content {
-  font-size: 1.05em;
+.page__content,
+.archive {
+  font-size: 1.02em;
   line-height: 1.7;
 
   p, li {
@@ -59,63 +117,114 @@ body {
   }
 
   h1, h2, h3, h4 {
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 650;
+    letter-spacing: -0.015em;
     line-height: 1.25;
   }
 
   h2 {
-    margin-top: 2.2em;
-    margin-bottom: 0.7em;
-    padding-bottom: 0.3em;
-    font-size: 1.35em;
+    position: relative;
+    margin-top: 2.4em;
+    margin-bottom: 0.9em;
+    padding-bottom: 0.4em;
+    font-size: 1.3em;
     border-bottom: 1px solid var(--rule-color);
+
+    /* 标题下面一小段强调色，压在分隔线上 */
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 2.2em;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--accent);
+    }
   }
 
   h3 {
     margin-top: 1.8em;
     margin-bottom: 0.5em;
-    font-size: 1.1em;
+    font-size: 1.08em;
   }
 
-  /* 模板默认给标题加了下划线链接色，锚点图标够了 */
   a {
     text-decoration: none;
     border-bottom: 1px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
 
     &:hover {
       border-bottom-color: currentColor;
     }
   }
 
-  ul {
-    li {
-      margin-bottom: 0.4em;
-    }
+  ul li {
+    margin-bottom: 0.4em;
   }
 }
 
 .page__title {
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   border-bottom: none;
 }
 
+.section-note {
+  color: var(--accent-muted);
+  font-size: 0.92em;
+}
+
 /* --------------------------------------------------------------------------
-   顶栏
+   顶栏：半透明 + 背景模糊，滚动时内容从下面透出来一点
    -------------------------------------------------------------------------- */
 .masthead {
-  border-bottom: 1px solid var(--rule-color);
+  background: var(--global-bg-color);
+  background: color-mix(in srgb, var(--global-bg-color) 82%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+          backdrop-filter: saturate(180%) blur(12px);
   box-shadow: none;
 
-  .site-title {
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  &::after {
+    background: var(--rule-color);
   }
 
-  .greedy-nav a {
-    font-size: 0.9em;
+  .greedy-nav {
+    background: transparent;
+
+    .visible-links a {
+      font-size: 0.92em;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .visible-links a::before {
+      background: var(--accent);
+    }
   }
+}
+
+.masthead__menu-item {
+  background-color: transparent;
+
+  &--lg a {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+.masthead__menu-item.selected a,
+.masthead__menu-item.selected a:hover {
+  color: var(--global-text-color);
+  border-bottom-color: var(--accent);
+}
+
+/* 窄屏时折叠出来的下拉菜单保持不透明 */
+.greedy-nav .hidden-links {
+  background: var(--global-bg-color);
+  border-color: var(--rule-color);
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
 }
 
 /* --------------------------------------------------------------------------
@@ -123,18 +232,19 @@ body {
    -------------------------------------------------------------------------- */
 .author__avatar img {
   border-radius: 50%;
-  border: 1px solid var(--rule-color);
+  border: none;
   max-width: 180px;
+  box-shadow: 0 0 0 4px var(--global-bg-color), 0 0 0 5px var(--rule-color), var(--card-shadow);
 }
 
 .author__name {
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .author__bio {
   color: var(--accent-muted);
-  font-size: 0.9em;
+  font-size: 0.88em;
   line-height: 1.55;
 }
 
@@ -145,6 +255,11 @@ body {
 
   a {
     text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--accent);
+    }
   }
 }
 
@@ -154,24 +269,219 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   论文列表（_pages/publications.html 用的 class）
+   首页：标语、引言、数字、News、研究方向卡片
+   -------------------------------------------------------------------------- */
+.page__content .home-tagline {
+  margin-top: -0.6em;
+  margin-bottom: 1.4em;
+  color: var(--accent-muted);
+  font-size: 0.92em;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.page__content .home-lead {
+  margin: 0 0 1.4em 0;
+  padding: 0.2em 0 0.2em 1em;
+  border-left: 3px solid var(--accent);
+  font-size: 1.18em;
+  line-height: 1.55;
+  color: var(--global-text-color);
+
+  strong {
+    font-weight: 600;
+    color: var(--accent);
+  }
+}
+
+.home-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+  margin: 1.6em 0 0.4em 0;
+}
+
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 7.5em;
+  flex: 1 1 7.5em;
+  max-width: 15em;
+  padding: 0.7em 1em;
+  border: 1px solid var(--rule-color);
+  border-radius: 10px;
+  background: var(--card-bg);
+
+  &__num {
+    font-size: 1.6em;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__label {
+    font-size: 0.8em;
+    line-height: 1.35;
+    color: var(--accent-muted);
+  }
+}
+
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page__content .news-item {
+  display: grid;
+  grid-template-columns: 5em 1fr;
+  gap: 0.9em;
+  align-items: baseline;
+  max-width: 48em;
+  margin: 0;
+  padding: 0.55em 0;
+  border-bottom: 1px dashed var(--rule-color);
+  font-size: 0.95em;
+  line-height: 1.55;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &__date {
+    justify-self: start;
+    padding: 0.05em 0.55em;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.82em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5em, 1fr));
+  gap: 1em;
+  margin-top: 1.2em;
+}
+
+.research-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1em 1.2em 1em;
+  border: 1px solid var(--rule-color);
+  border-radius: 12px;
+  background: var(--card-bg);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: transparent;
+    box-shadow: var(--card-shadow);
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.3em;
+    height: 2.3em;
+    margin-bottom: 0.7em;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .page__content &__title {
+    margin: 0 0 0.4em 0;
+    font-size: 1em;
+    line-height: 1.35;
+  }
+
+  .page__content &__text {
+    flex-grow: 1;
+    margin: 0 0 0.8em 0;
+    font-size: 0.86em;
+    line-height: 1.55;
+    color: var(--accent-muted);
+  }
+
+  &__pubs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em;
+  }
+
+  .page__content &__pub {
+    padding: 0.1em 0.6em;
+    border: 1px solid var(--rule-color);
+    border-radius: 999px;
+    font-size: 0.76em;
+    font-weight: 500;
+    color: var(--global-text-color);
+    background: var(--global-bg-color);
+
+    &:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   论文列表（_includes/pub-item.html）
    -------------------------------------------------------------------------- */
 .pub-scholar-note {
   color: var(--accent-muted);
-  font-size: 0.9em;
-  margin-bottom: 2em;
+  font-size: 0.92em;
+  line-height: 1.8;
+  margin-bottom: 1.5em;
 }
 
+.pub-legend {
+  display: inline-block;
+  padding: 0 0.55em;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: 600;
+
+  &--journal    { color: var(--venue-journal);    background: var(--venue-journal-bg); }
+  &--conference { color: var(--venue-conference); background: var(--venue-conference-bg); }
+  &--preprint   { color: var(--venue-preprint);   background: var(--venue-preprint-bg); }
+}
+
+.page__content .pub-section,
+.archive .pub-section,
 .pub-section {
   margin-top: 2.4em;
   margin-bottom: 1em;
-  padding-bottom: 0.35em;
-  font-size: 1.05em;
-  font-weight: 600;
+  padding-bottom: 0.4em;
+  font-size: 0.95em;
+  font-weight: 650;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   color: var(--accent-muted);
   border-bottom: 1px solid var(--rule-color);
+
+  &::after {
+    display: none;
+  }
+}
+
+.pub-section__count {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0 0.5em;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  font-size: 0.8em;
+  letter-spacing: 0;
+  vertical-align: 0.1em;
 }
 
 .pub-list {
@@ -180,19 +490,76 @@ body {
   list-style: none;
 }
 
-.pub-item {
-  margin: 0 0 1.9em 0;
-  padding: 0;
-  max-width: 48em;
+.pub-list .pub-item {
+  display: grid;
+  grid-template-columns: 5.6em 1fr;
+  gap: 1em;
+  max-width: 50em;
+  margin: 0 0 0.6em 0;
+  padding: 0.85em 0.9em;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
+
+  &:hover,
+  &:target {
+    background: var(--card-bg);
+  }
+
+  &:target {
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+}
+
+.pub-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: start;
+  padding: 0.35em 0.3em;
+  border-radius: 7px;
+  text-align: center;
+  line-height: 1.25;
+  color: var(--accent-muted);
+  background: var(--chip-bg);
+
+  &__venue {
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  &__year {
+    font-size: 0.72em;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.85;
+  }
+
+  &__key {
+    margin-top: 0.15em;
+    font-size: 0.68em;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.75;
+  }
+
+  &--journal    { color: var(--venue-journal);    background: var(--venue-journal-bg); }
+  &--conference { color: var(--venue-conference); background: var(--venue-conference-bg); }
+  &--preprint   { color: var(--venue-preprint);   background: var(--venue-preprint-bg); }
+}
+
+.pub-body {
+  min-width: 0;
 }
 
 .pub-title {
-  font-size: 1.02em;
+  font-size: 1em;
   font-weight: 600;
   line-height: 1.4;
   margin-bottom: 0.25em;
 
-  a {
+  a,
+  .page__content & a,
+  .archive & a {
     color: var(--global-text-color);
     text-decoration: none;
     border-bottom: 1px solid transparent;
@@ -205,18 +572,22 @@ body {
 }
 
 .pub-authors {
-  font-size: 0.92em;
+  font-size: 0.88em;
   line-height: 1.5;
   color: var(--accent-muted);
 
   strong {
     color: var(--global-text-color);
-    font-weight: 600;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 2px;
   }
 }
 
 .pub-venue {
-  font-size: 0.9em;
+  font-size: 0.86em;
   font-style: italic;
   color: var(--accent-muted);
   margin-top: 0.1em;
@@ -225,33 +596,165 @@ body {
 .pub-award {
   display: inline-block;
   margin-left: 0.5em;
-  padding: 0.1em 0.5em;
-  font-size: 0.85em;
+  padding: 0.05em 0.55em;
+  font-size: 0.9em;
   font-style: normal;
   font-weight: 600;
-  border-radius: 3px;
-  background: var(--chip-bg);
-  color: var(--global-link-color);
+  border-radius: 999px;
+  background: var(--venue-preprint-bg);
+  color: var(--venue-preprint);
 }
 
 .pub-links {
-  margin-top: 0.45em;
-  font-size: 0.85em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin-top: 0.55em;
+  font-size: 0.8em;
 
-  a {
-    display: inline-block;
-    margin-right: 0.4em;
-    padding: 0.12em 0.6em;
-    border-radius: 3px;
-    background: var(--chip-bg);
+  a,
+  .page__content & a,
+  .archive & a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.12em 0.65em;
+    border: 1px solid var(--rule-color);
+    border-radius: 999px;
+    background: var(--global-bg-color);
     color: var(--global-link-color);
+    font-weight: 500;
     text-decoration: none;
-    transition: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
     &:hover {
+      border-color: var(--global-link-color);
       background: var(--global-link-color);
       color: var(--global-bg-color);
     }
+  }
+}
+
+/* CV 页里的论文列表：更紧凑 */
+.pub-list--compact {
+  .pub-item.pub-item {
+    margin-bottom: 0.2em;
+    padding-top: 0.6em;
+    padding-bottom: 0.6em;
+  }
+}
+
+/* 窄屏：徽章改成标题上方的一行 */
+@media (max-width: 600px) {
+  .pub-list .pub-item {
+    grid-template-columns: 1fr;
+    gap: 0.4em;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .pub-badge {
+    flex-direction: row;
+    align-items: baseline;
+    justify-self: start;
+    gap: 0.45em;
+    padding: 0.1em 0.6em;
+  }
+
+  .pub-badge__key {
+    margin-top: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CV 页（_pages/cv.md）：左边日期、右边内容的两栏条目
+   -------------------------------------------------------------------------- */
+.cv-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-list .cv-entry {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 1.2em;
+  max-width: 50em;
+  margin: 0;
+  padding: 0.7em 0;
+  border-bottom: 1px dashed var(--rule-color);
+  line-height: 1.5;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &--nodate {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-entry__date {
+    padding-top: 0.1em;
+    color: var(--accent-muted);
+    font-size: 0.86em;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cv-entry__title {
+    font-weight: 600;
+  }
+
+  .cv-entry__honours {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--accent-muted);
+  }
+
+  .cv-entry__org {
+    font-size: 0.93em;
+  }
+
+  .cv-entry__details {
+    margin-top: 0.15em;
+    color: var(--accent-muted);
+    font-size: 0.88em;
+  }
+}
+
+.cv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+
+.cv-chip {
+  padding: 0.1em 0.65em;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  font-size: 0.86em;
+}
+
+@media (max-width: 600px) {
+  .cv-list .cv-entry {
+    grid-template-columns: 1fr;
+    gap: 0.2em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   单篇论文页（_layouts/single.html 里 collection == publications 的部分）
+   -------------------------------------------------------------------------- */
+.pub-page-meta {
+  margin: 0.6em 0 1.8em 0;
+
+  .pub-authors {
+    font-size: 0.95em;
+  }
+
+  .pub-venue {
+    font-size: 0.92em;
+    margin-top: 0.3em;
   }
 }
 

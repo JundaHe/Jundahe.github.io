@@ -1,11 +1,15 @@
 ---
-title: "LLM-Based Multi-Agent Systems for Software Engineering: Literature Review, Vision and the Road Ahead"
+title: "LLM-Based Multi-Agent Systems for Software Engineering: Literature Review, Vision, and the Road Ahead"
 collection: publications
-category: manuscripts
+category: first
+key: F3
+venue_type: journal
+selected: true
+short: "LLM multi-agent systems for SE"
 permalink: /publication/2025-llm-multi-agent-se
 excerpt: "A literature review of LLM-based multi-agent systems in software engineering, with two case studies showing what current frameworks can and cannot do."
 date: 2025-05-01
-venue: "ACM Transactions on Software Engineering and Methodology (TOSEM), 34(5), Article 124"
+venue: "ACM Transactions on Software Engineering and Methodology (TOSEM), 34(5), Article 124 — 2030 Special Issue"
 venue_short: "TOSEM"
 authors: "Junda He, Christoph Treude, David Lo"
 arxiv: "https://arxiv.org/abs/2404.04834"
