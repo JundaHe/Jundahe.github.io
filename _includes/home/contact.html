@@ -1,9 +1,9 @@
 <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-  <div class="wrap section-layout">
-    <div class="section-head"><h2 class="section-title" id="contact-title">Contact</h2></div>
+  <div class="wrap"><div class="contact-panel">
+    <div class="section-head"><p class="contact-kicker">Get in touch</p><h2 class="section-title" id="contact-title">Let’s connect.</h2><p class="contact-intro">For research conversations and collaborations.</p></div>
     <div class="contact-body">
-      {% if site.author.email %}<a class="contact-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>{% endif %}
+      {% if site.author.email %}<a class="contact-email" href="mailto:{{ site.author.email }}">{{ site.author.email }} <span aria-hidden="true">↗</span></a>{% endif %}
       <p>School of Computing and Information Systems<br>Singapore Management University · Singapore</p>
     </div>
-  </div>
+  </div></div>
 </section>

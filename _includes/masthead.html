@@ -3,7 +3,7 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <nav class="single-nav" aria-label="Main navigation">
-      <a href="{{ base_path }}/#about" class="brand">{{ site.title }}</a>
+      <a href="{{ base_path }}/#about" class="brand"><span class="site-monogram" aria-hidden="true">JH</span>{{ site.title }}</a>
       <div class="section-links">
         {% for link in site.data.navigation.main %}<a href="{{ base_path }}{{ link.url }}">{{ link.title }}</a>{% endfor %}
       </div>

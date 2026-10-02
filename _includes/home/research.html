@@ -2,7 +2,12 @@
   <div class="wrap section-layout">
     <div class="section-head"><h2 class="section-title" id="research-title">Research</h2></div>
     <div>
-      <p class="research-intro">My research focuses on <strong>evaluating and testing LLMs and AI agents</strong> for software engineering. I study reliable automated evaluation, code-generation benchmarks, and systematic testing of agent systems.</p>
+      <p class="research-intro">I develop methods to evaluate and test <strong>LLMs and AI agents</strong>, with a focus on their reliability in software engineering.</p>
+      <div class="research-cards">
+        <a class="research-card" href="#F1"><span class="research-card__icon" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></span><h3>Reliable evaluation</h3><p>Understanding when we can trust LLMs to judge software artifacts.</p><span class="research-card__link">LLM-as-a-Judge <span aria-hidden="true">↗</span></span></a>
+        <a class="research-card" href="#C10"><span class="research-card__icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span><h3>Better benchmarks</h3><p>Measuring code-generation capabilities with realistic, complex tasks.</p><span class="research-card__link">BigCodeBench <span aria-hidden="true">↗</span></span></a>
+        <a class="research-card" href="#F2"><span class="research-card__icon" aria-hidden="true"><i class="fa-solid fa-diagram-project"></i></span><h3>Agent testing</h3><p>Finding failures in learning agents through systematic testing.</p><span class="research-card__link">Deep RL testing <span aria-hidden="true">↗</span></span></a>
+      </div>
       <details class="inline-details research-details">
         <summary>All research areas &amp; related work</summary>
         <div class="research-areas">
@@ -18,9 +23,9 @@
         {% endfor %}
         </div>
       </details>
-      <p class="software-links"><span>Open source:</span>
-        {% for sw in site.data.cv.software %}<a href="{{ sw.url }}" title="{{ sw.details | escape }}">{{ sw.name }}</a>{% endfor %}
-      </p>
+      <div class="software-links"><span>Open-source projects</span>
+        {% for sw in site.data.cv.software %}<a href="{{ sw.url }}" title="{{ sw.details | escape }}"><i class="fa-brands fa-github" aria-hidden="true"></i> {{ sw.name }} <span aria-hidden="true">↗</span></a>{% endfor %}
+      </div>
     </div>
   </div>
 </section>

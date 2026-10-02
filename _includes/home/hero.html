@@ -2,11 +2,12 @@
 <section class="hero" id="about" aria-labelledby="intro-title">
   <div class="wrap hero__inner">
     <div class="hero__text">
+      <p class="hero__eyeline">Software engineering <span aria-hidden="true">/</span> AI systems</p>
       <h1 class="hero__name" id="intro-title">{{ author.name }}</h1>
       <p class="hero__affiliation">{{ page.hero_role }} <span aria-hidden="true">·</span> Singapore Management University</p>
       <div class="prose hero__bio">{{ content }}</div>
       <div class="hero__actions" aria-label="Contact and academic profiles">
-        {% if author.email %}<a class="text-link" href="mailto:{{ author.email }}">Email</a>{% endif %}
+        {% if author.email %}<a class="text-link hero__email" href="mailto:{{ author.email }}"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Email me</a>{% endif %}
         {% if author.googlescholar %}<a class="text-link" href="{{ author.googlescholar }}">Google Scholar</a>{% endif %}
         {% if author.github %}<a class="text-link" href="https://github.com/{{ author.github }}">GitHub</a>{% endif %}
         {% if author.linkedin %}<a class="text-link" href="https://www.linkedin.com/in/{{ author.linkedin }}">LinkedIn</a>{% endif %}
@@ -17,6 +18,28 @@
       {% if author.avatar contains "://" %}{% assign avatar_src = author.avatar %}{% else %}{% assign avatar_src = author.avatar | prepend: "/images/" | prepend: base_path %}{% endif %}
       <img class="profile-image" src="{{ avatar_src }}" alt="{{ author.name }}" fetchpriority="high" width="160" height="160">
     </div>
+    {% else %}
+    <aside class="research-portrait" aria-label="Research focus">
+      <div class="research-portrait__label"><span class="research-portrait__dot" aria-hidden="true"></span> Research focus</div>
+      <svg class="research-portrait__art" viewBox="0 0 300 164" fill="none" aria-hidden="true" focusable="false">
+        <defs><pattern id="research-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="currentColor" opacity=".15"/></pattern></defs>
+        <rect width="300" height="164" fill="url(#research-grid)"/>
+        <ellipse cx="150" cy="83" rx="107" ry="39" stroke="currentColor" opacity=".2" transform="rotate(-25 150 83)"/>
+        <ellipse cx="150" cy="83" rx="107" ry="39" stroke="currentColor" opacity=".2" transform="rotate(25 150 83)"/>
+        <path d="M68 108L150 39L232 108Z" stroke="currentColor" opacity=".45"/>
+        <path d="M68 108H232M150 39V108" stroke="currentColor" stroke-dasharray="3 5" opacity=".3"/>
+        <circle cx="150" cy="39" r="21" fill="#254e43" stroke="#a7c4b5"/>
+        <path d="m141 39 6 6 12-12" stroke="#efe0b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="68" cy="108" r="21" fill="#254e43" stroke="#a7c4b5"/>
+        <path d="m62 101-7 7 7 7m12-14 7 7-7 7" stroke="#efe0b6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="232" cy="108" r="21" fill="#254e43" stroke="#a7c4b5"/>
+        <path d="m223 114 9-15 9 15h-18Z" stroke="#efe0b6" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="150" cy="83" r="4" fill="#d7b775"/>
+      </svg>
+      <p class="research-portrait__title">Reliable models.<br>Trustworthy agents.</p>
+      <p class="research-portrait__caption">Evaluation, benchmarks &amp; testing</p>
+      <a href="#research">Explore my research <span aria-hidden="true">↗</span></a>
+    </aside>
     {% endif %}
   </div>
 </section>
