@@ -1,14 +1,68 @@
-# 首页 News 列表，新的放最上面。date 是展示用的字符串；text 支持 Markdown。
-# 首页默认只展示前 6 条（见 _pages/about.md 里的 limit）。
+# News is ordered manually, newest year first. date is a display string.
+# Use year-only dates when the acceptance month is not verified; paper front-matter
+# dates may be sorting placeholders and must not be reused as acceptance dates.
+# Paper keys link each announcement to its homepage entry. source records evidence
+# for maintenance, without adding citation clutter to the visible news feed.
+# Publication/acceptance sources checked 2026-10-03; talks/award retained from the CV.
 - date: "2026"
-  text: "Our paper *Learning from the Test: Self-Referential Differential Testing for Deep RL Agents* will appear at **ISSTA 2026**."
+  paper: C6
+  text: "[AgentChaos: Chaos Engineering for Agent Systems](#C6) was accepted at **ASE 2026**."
+  source: "https://conf.researchr.org/details/ase-2026/ase-2026-research-track/141/AgentChaos-Chaos-Engineering-for-Agent-Systems-via-Programmatic-Fault-Injection"
 - date: "2026"
-  text: "*LLM-as-a-Judge for Software Engineering: Literature Review, Vision, and the Road Ahead* is published in **TOSEM**."
+  paper: C5
+  text: "[Beyond Text Matching](#C5), our work on reference-free evaluation for binary reverse engineering, was accepted at **ASE 2026**."
+  source: "https://conf.researchr.org/profile/ase-2026/jundahe"
 - date: "2026"
-  text: "Two co-authored papers at **ASE 2026** (reference-free evaluation for binary reverse engineering; AgentChaos) and one at **FSE 2026**."
+  paper: F2
+  text: "[Learning from the Test](#F2), our work on self-referential differential testing for deep RL agents, was accepted at **ISSTA 2026**."
+  source: "https://conf.researchr.org/track/issta-2026/issta-2026-research-papers"
+- date: "2026"
+  paper: F1
+  text: "[LLM-as-a-Judge for Software Engineering](#F1), our literature review and research roadmap, is published in **TOSEM**."
+  source: "https://ink.library.smu.edu.sg/sis_research/11079/"
+- date: "2026"
+  paper: C4
+  text: "Our community [guidelines for empirical SE studies involving LLMs](#C4) were accepted by **EMSE**."
+  source: "https://llm-guidelines.org/"
+- date: "2026"
+  paper: C3
+  text: "Our systematic review of [AI support for software architecture practice](#C3) is published in **TOSEM**."
+  source: "https://www.ipr.mdu.se/publications?scope=id_project_635"
+- date: "2026"
+  paper: C2
+  text: "[Identifying and Mitigating API Misuse in Large Language Models](#C2) is published in **TSE**."
+  source: "https://research.monash.edu/en/publications/identifying-and-mitigating-api-misuse-in-large-language-models/"
+- date: "2026"
+  paper: C1
+  text: "Our work on [efficient and permissive runtime shields for neural policies](#C1) is published in **TOSEM**."
+  source: "https://doi.org/10.1145/3773034"
+- date: "2026"
+  paper: C7
+  text: "[Compiling Code LLMs into Lightweight Executables](#C7) was accepted at **FSE 2026**."
+  source: "https://conf.researchr.org/details/fse-2026/fse-2026-research-papers/174/Compiling-Code-LLMs-into-Lightweight-Executables"
+- date: "2025.12"
+  paper: C9
+  text: "Our survey [Assessing and Advancing Benchmarks for Evaluating LLMs in SE Tasks](#C9) is published in **TOSEM**."
+  source: "https://api.crossref.org/works/10.1145/3786771"
 - date: "2025.11"
   text: "Invited talk at Korea University, Seoul: *From Code to Courtroom: LLMs as the New Software Judges*."
 - date: "2025.10"
   text: "Invited talk at Osaka University: *When LLMs Judge Software: Toward Trustworthy Automated Evaluation*."
+- date: "2025.05"
+  paper: F3
+  text: "[LLM-Based Multi-Agent Systems for Software Engineering](#F3) is published in **TOSEM**, as part of its 2030 roadmap special issue."
+  source: "https://doi.org/10.1145/3712003"
+- date: "2025"
+  paper: C10
+  text: "[BigCodeBench](#C10) was accepted at **ICLR 2025 as an oral presentation**."
+  source: "https://arxiv.org/abs/2406.15877"
+- date: "2025"
+  paper: C8
+  text: "Our work on [finding safety violations through synthesized proxy programs](#C8) was accepted by **TOSEM**."
+  source: "https://arxiv.org/abs/2410.04986"
 - date: "2025"
   text: "Received the SMU **PhD Research Excellence Award** and was named to the **SCIS Dean's List**."
+- date: "2024.11"
+  paper: F4
+  text: "[PTM4Tag+](#F4), our work on Stack Overflow tag recommendation with pre-trained models, is published online in **EMSE** (Volume 30, 2025)."
+  source: "https://link.springer.com/article/10.1007/s10664-024-10576-z"

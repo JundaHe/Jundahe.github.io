@@ -20,7 +20,7 @@ bundle exec jekyll serve -l -H localhost
 | 姓名、邮箱、各种档案链接 | `_config.yml` 里的 `author` 段 |
 | 首页身份 | `_pages/about.md` 的 front matter（`hero_role`） |
 | 首屏个人简介 | `_pages/about.md` 的正文 |
-| 首页 News | `_data/news.yml`（新的放最上面，默认显示前 3 条，其余原地展开） |
+| 首页 News | `_data/news.yml`（新的放最上面，默认显示前 6 条，其余原地展开） |
 | 完整研究方向（折叠内容） | `_data/research.yml` |
 | 首页精选论文 | 在论文的 front matter 里加 `selected: true` |
 | 论文条目 | `_publications/` 下每篇一个 Markdown 文件 |
@@ -71,6 +71,7 @@ award: "Distinguished Paper"               # 可省，有则显示成徽章
 搜索覆盖所有论文，输入时自动展开匹配项，清空后恢复此前的展开状态。
 研究主线摘要在 `_includes/home/research.html`，完整研究方向仍来自 `_data/research.yml`。
 页内深链接会自动展开所属的折叠区域，逻辑在 `assets/js/home.js`。
+News 的 `paper` 字段记录论文 key，正文中的 `#key` 链接跳转到对应论文；`source` 保留核验来源，不在页面额外显示。录用月份未核实的消息只显示年份，不把论文排序日期当作录用日期。预印本不作为已录用论文报道。
 
 ## 部署
 

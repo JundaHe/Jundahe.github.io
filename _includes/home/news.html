@@ -1,14 +1,15 @@
 {% if site.data.news.size > 0 %}
+{% assign news_preview_count = 6 %}
 <section class="section" id="news" aria-labelledby="news-title">
   <div class="wrap section-layout">
     <div class="section-head"><h2 class="section-title" id="news-title">News</h2></div>
     <div>
       <ol class="news-list">
-        {% for item in site.data.news limit: 3 %}<li><span>{{ item.date }}</span><div>{{ item.text | markdownify }}</div></li>{% endfor %}
+        {% for item in site.data.news limit: news_preview_count %}<li><span>{{ item.date }}</span><div>{{ item.text | markdownify }}</div></li>{% endfor %}
       </ol>
-      {% if site.data.news.size > 3 %}
-      <details class="inline-details"><summary>Earlier updates</summary>
-        <ol class="news-list">{% for item in site.data.news offset: 3 %}<li><span>{{ item.date }}</span><div>{{ item.text | markdownify }}</div></li>{% endfor %}</ol>
+      {% if site.data.news.size > news_preview_count %}
+      <details class="inline-details" id="more-news"><summary><span class="details-closed">Show {{ site.data.news.size | minus: news_preview_count }} more updates</span><span class="details-open">Show recent updates only</span></summary>
+        <ol class="news-list">{% for item in site.data.news offset: news_preview_count %}<li><span>{{ item.date }}</span><div>{{ item.text | markdownify }}</div></li>{% endfor %}</ol>
       </details>
       {% endif %}
     </div>
