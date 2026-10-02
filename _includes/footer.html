@@ -1,21 +1,5 @@
 {% include base_path %}
-{% assign author = site.author %}
 <div class="footer">
-  <div class="footer__brand">
-    <span class="brand__mark" aria-hidden="true">JH</span>
-    <span>{{ site.name | default: site.title }}</span>
-  </div>
-  <ul class="footer__links">
-    {% if author.email %}<li><a href="mailto:{{ author.email }}" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>{% endif %}
-    {% if author.googlescholar %}<li><a href="{{ author.googlescholar }}" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a></li>{% endif %}
-    {% if author.github %}<li><a href="https://github.com/{{ author.github }}" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>{% endif %}
-    {% if author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ author.linkedin }}" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>{% endif %}
-  </ul>
-  <p class="footer__copy">
-    &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }} ·
-    Built with <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp;
-    <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a> ·
-    Updated {{ "now" | date: '%Y-%m-%d' }} ·
-    <a href="{{ base_path }}/sitemap/">Sitemap</a>
-  </p>
+  <p class="footer__copy">&copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}</p>
+  <a class="footer__top" href="{{ base_path }}/#about">Back to top <span aria-hidden="true">↑</span></a>
 </div>

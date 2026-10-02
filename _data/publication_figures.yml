@@ -1,0 +1,410 @@
+# Figures extracted from the corresponding public author manuscripts.
+# Original colours and labels are preserved; bounds are PDF points.
+# Retrieved 2026-10-02. F6 and C4 contain tables rather than numbered figures.
+F1:
+  image: /images/publications/f1.webp
+  thumbnail: /images/publications/f1-thumb.webp
+  label: Figure 2
+  alt: Roadmap for LLM-as-a-Judge in software engineering
+  source: https://arxiv.org/pdf/2510.24367v1#page=15
+  page: 15
+  crop:
+  - 88
+  - 90
+  - 486
+  - 300
+  width: 1656
+  height: 900
+  source_sha256: 9a2f18de49fe0be9de801ad87740a1635bf9010f3de9c96c4ed46c15354bb52c
+F2:
+  image: /images/publications/f2.webp
+  thumbnail: /images/publications/f2-thumb.webp
+  label: Figure 2
+  alt: Delta workflow for safety testing and optimality testing
+  source: https://arxiv.org/pdf/2608.22284v1#page=5
+  page: 5
+  crop:
+  - 110
+  - 83
+  - 374
+  - 248
+  width: 1624
+  height: 1070
+  source_sha256: 477aa63b2d5df23d99ee7869bf686b95961c300077734db5a824241942ab7139
+F3:
+  image: /images/publications/f3.webp
+  thumbnail: /images/publications/f3-thumb.webp
+  label: Figure 1
+  alt: Multi-agent software development using waterfall and agile models
+  source: https://arxiv.org/pdf/2404.04834v4#page=9
+  page: 9
+  crop:
+  - 43
+  - 82
+  - 442
+  - 307
+  width: 1809
+  height: 1017
+  source_sha256: df742fea7776a7c0449897488c87a2429cef9d349946311ee73c130707b9ef62
+F4:
+  image: /images/publications/f4.webp
+  thumbnail: /images/publications/f4-thumb.webp
+  label: Figure 3
+  alt: PTM4Tag+ framework for combining title, description, and code representations
+  source: https://arxiv.org/pdf/2408.02311v1#page=14
+  page: 14
+  crop:
+  - 65
+  - 83
+  - 416
+  - 400
+  width: 1637
+  height: 1595
+  source_sha256: 84a28b19430d70e609028593466ed8f370226fddeb958258d2d7f41db4e6f218
+F5:
+  image: /images/publications/f5.webp
+  thumbnail: /images/publications/f5-thumb.webp
+  label: Figure 1
+  alt: CureFuzz workflow with curiosity-guided seed selection and mutation
+  source: https://arxiv.org/pdf/2509.02025v1#page=3
+  page: 3
+  crop:
+  - 316
+  - 78
+  - 561
+  - 196
+  width: 1674
+  height: 717
+  source_sha256: 6d72e8c9536a4218584605bf85a40d00aa998159e050ac30f5da964a3d13a5ba
+F6:
+  image: /images/publications/f6.webp
+  thumbnail: /images/publications/f6-thumb.webp
+  label: Table 2
+  alt: Tag recommendation results comparing Stack Overflow representation models
+  source: https://arxiv.org/pdf/2303.06853v2#page=13
+  page: 13
+  crop:
+  - 43
+  - 84
+  - 443
+  - 232
+  width: 1803
+  height: 685
+  source_sha256: 4db49793e813c5f6ff4931857fe4364221c6760e1c7030d129370931e3807594
+F7:
+  image: /images/publications/f7.webp
+  thumbnail: /images/publications/f7-thumb.webp
+  label: Figure 2
+  alt: PTM4Tag framework for Stack Overflow tag recommendation
+  source: https://arxiv.org/pdf/2203.10965v4#page=5
+  page: 5
+  crop:
+  - 52
+  - 83
+  - 299
+  - 309
+  width: 1659
+  height: 1617
+  source_sha256: 748fd7782cee7bdc47fd69c1bff422c542037d70a4f7eea5cb2609308b4c1fbf
+C1:
+  image: /images/publications/c1.webp
+  thumbnail: /images/publications/c1-thumb.webp
+  label: Figure 5
+  alt: Aegis workflow for synthesizing programmatic runtime shields
+  source: https://arxiv.org/pdf/2410.05641v3#page=7
+  page: 7
+  crop:
+  - 44
+  - 84
+  - 443
+  - 195
+  width: 1801
+  height: 507
+  source_sha256: e47a3dd8b0f264564545559649216cc4bde039fa7c091100023b2e45f2b497f1
+C2:
+  image: /images/publications/c2.webp
+  thumbnail: /images/publications/c2-thumb.webp
+  label: Figure 9
+  alt: Dr.Fix workflow for detecting and repairing API misuse
+  source: https://arxiv.org/pdf/2503.22821v2#page=11
+  page: 11
+  crop:
+  - 45
+  - 40
+  - 567
+  - 247
+  width: 1811
+  height: 667
+  source_sha256: b704ac3721013c21e7c6fed51caf81a33608b908b54c8af95b19c2c5e8a18846
+C3:
+  image: /images/publications/c3.webp
+  thumbnail: /images/publications/c3-thumb.webp
+  label: Figure 2
+  alt: Relationships between architecture topics, challenges, and research directions
+  source: https://www.es.mdu.se/pdf_publications/7412.pdf#page=26
+  page: 26
+  crop:
+  - 108
+  - 282
+  - 540
+  - 393
+  width: 1805
+  height: 434
+  source_sha256: 8d76871863f562b38ac2d996c2701407878548a7bb99d6609a718969de228648
+C4:
+  image: /images/publications/c4.webp
+  thumbnail: /images/publications/c4-thumb.webp
+  label: Table 2
+  alt: Overview of eight guidelines for empirical studies involving LLMs
+  source: https://arxiv.org/pdf/2508.15503v8#page=18
+  page: 18
+  crop:
+  - 81
+  - 85
+  - 424
+  - 214
+  width: 1799
+  height: 663
+  source_sha256: 21c146cc95e907485859fe55ccc4ebc7b6810d26f50df94c734f5271a2be5a24
+C5:
+  image: /images/publications/c5.webp
+  thumbnail: /images/publications/c5-thumb.webp
+  label: Figure 1
+  alt: Three human-oriented binary reverse engineering tasks
+  source: https://arxiv.org/pdf/2608.07038v1#page=3
+  page: 3
+  crop:
+  - 51
+  - 79
+  - 561
+  - 253
+  width: 1631
+  height: 633
+  source_sha256: 91854f060859c3d9246678ef91e5e58060cd0541e15caad8bf1476fc128d6e72
+C6:
+  image: /images/publications/c6.webp
+  thumbnail: /images/publications/c6-thumb.webp
+  label: Figure 3
+  alt: AgentChaos framework for HTTP-layer fault injection and robustness evaluation
+  source: https://arxiv.org/pdf/2608.06790v1#page=5
+  page: 5
+  crop:
+  - 51
+  - 79
+  - 561
+  - 259
+  width: 1442
+  height: 655
+  source_sha256: 46a387f3af14fe0480f05014625b272af158f3ace97c7f40a01c681ac70d7990
+C7:
+  image: /images/publications/c7.webp
+  thumbnail: /images/publications/c7-thumb.webp
+  label: Figure 1
+  alt: Ditto framework combining weight quantization and inference compilation
+  source: https://arxiv.org/pdf/2603.29813v3#page=5
+  page: 5
+  crop:
+  - 43
+  - 84
+  - 443
+  - 191
+  width: 1784
+  height: 492
+  source_sha256: dfc53220e1eb5640e0c412ebd1acd17f05a82c20c8278b79327a35662ab1438d
+C8:
+  image: /images/publications/c8.webp
+  thumbnail: /images/publications/c8-thumb.webp
+  label: Figure 3
+  alt: Synthify workflow using synthesized proxy programs to find safety violations
+  source: https://arxiv.org/pdf/2410.04986v3#page=9
+  page: 9
+  crop:
+  - 78
+  - 82
+  - 410
+  - 226
+  width: 1737
+  height: 778
+  source_sha256: 13192a696998be86e9cf7ceae95459ab2d909b75e2fc36d35b11b2f82a449b6d
+C9:
+  image: /images/publications/c9.webp
+  thumbnail: /images/publications/c9-thumb.webp
+  label: Figure 1
+  alt: Survey overview of software engineering benchmarks across the development lifecycle
+  source: https://arxiv.org/pdf/2505.08903v4#page=5
+  page: 5
+  crop:
+  - 43
+  - 83
+  - 443
+  - 317
+  width: 1796
+  height: 1045
+  source_sha256: 80a9b8bb5d3a6da4211e5682ec10868a14e13f727af4a933b75e745583ff32f7
+C10:
+  image: /images/publications/c10.webp
+  thumbnail: /images/publications/c10-thumb.webp
+  label: Figure 2
+  alt: Three-stage construction of BigCodeBench programming tasks
+  source: https://arxiv.org/pdf/2406.15877v4#page=3
+  page: 3
+  crop:
+  - 105
+  - 77
+  - 507
+  - 190
+  width: 1785
+  height: 488
+  source_sha256: 4de866fa9d89958d68f63c0b2e17a55544ac9e1efd508497c74a22baab72f06e
+C12:
+  image: /images/publications/c12.webp
+  thumbnail: /images/publications/c12-thumb.webp
+  label: Figure 4
+  alt: AFRAIDOOR workflow for crafting adaptive triggers and poisoning code models
+  source: https://arxiv.org/pdf/2301.02496v2#page=4
+  page: 4
+  crop:
+  - 46
+  - 44
+  - 302
+  - 159
+  width: 1735
+  height: 822
+  source_sha256: 891a77e6164ab3cb7df27412ff2b86a59a5b6231f3fb8684884ac8d9a7ffcd40
+C13:
+  image: /images/publications/c13.webp
+  thumbnail: /images/publications/c13-thumb.webp
+  label: Figure 3
+  alt: BAFFLE workflow for synthesizing misleading experiences in offline RL datasets
+  source: https://arxiv.org/pdf/2210.04688v5#page=5
+  page: 5
+  crop:
+  - 52
+  - 71
+  - 300
+  - 176
+  width: 1756
+  height: 784
+  source_sha256: 038276381e48ae5ae152f43c3c761fab9f0fb1b45292f923bd30dce743ca81b5
+C14:
+  image: /images/publications/c14.webp
+  thumbnail: /images/publications/c14-thumb.webp
+  label: Figure 1
+  alt: Avatar workflow for compressing and optimizing code language models
+  source: https://arxiv.org/pdf/2309.04076v3#page=4
+  page: 4
+  crop:
+  - 316
+  - 81
+  - 561
+  - 199
+  width: 1701
+  height: 844
+  source_sha256: d51d9db65eea6b09b029de76f9721b4cf5f6daf3aa9ca7cf6bf9fee594d2d5d4
+C15:
+  image: /images/publications/c15.webp
+  thumbnail: /images/publications/c15-thumb.webp
+  label: Figure 3
+  alt: Unified model and task framework for automated code review
+  source: https://arxiv.org/pdf/2303.07221v1#page=3
+  page: 3
+  crop:
+  - 309
+  - 45
+  - 566
+  - 196
+  width: 1784
+  height: 1035
+  source_sha256: 1ff8801046c64367e326175a6a1e2ae990137d6c6033a0a2345ba0b2c4acac4a
+C16:
+  image: /images/publications/c16.webp
+  thumbnail: /images/publications/c16-thumb.webp
+  label: Figure 2
+  alt: CCBERT framework with code, edit action, and position embeddings
+  source: https://arxiv.org/pdf/2309.15474v1#page=3
+  page: 3
+  crop:
+  - 46
+  - 45
+  - 303
+  - 208
+  width: 1763
+  height: 1082
+  source_sha256: 4ad8d41a88b90cdcae8fb405063c446d5fa4dabc80c000d58c60b35f2aa5d05f
+C17:
+  image: /images/publications/c17.webp
+  thumbnail: /images/publications/c17-thumb.webp
+  label: Figure 2
+  alt: Human ratings of the naturalness of adversarial examples from ALERT, MHM-NS,
+    and MHM
+  source: https://arxiv.org/pdf/2201.08698v2#page=7
+  page: 7
+  crop:
+  - 335
+  - 82
+  - 535
+  - 247
+  width: 1662
+  height: 1385
+  source_sha256: 0a4454af2cd92a917242a73b9541074926eb169791eca684125b17664477daa0
+C18:
+  image: /images/publications/c18.webp
+  thumbnail: /images/publications/c18-thumb.webp
+  label: Figure 2
+  alt: TechSumBot pipeline for usefulness, centrality, and diversity ranking
+  source: https://arxiv.org/pdf/2209.10868v1#page=6
+  page: 6
+  crop:
+  - 51
+  - 80
+  - 561
+  - 203
+  width: 1787
+  height: 445
+  source_sha256: 26d00f3d3dc007cd436cc75f3fc644a53618e1dbd5417a350e3f1e9a39e70ac4
+C19:
+  image: /images/publications/c19.webp
+  thumbnail: /images/publications/c19-thumb.webp
+  label: Figure 1
+  alt: Identifier splitting and BPE strategies for code language models
+  source: https://arxiv.org/pdf/2201.01988v1#page=3
+  page: 3
+  crop:
+  - 46
+  - 45
+  - 566
+  - 206
+  width: 1375
+  height: 553
+  source_sha256: ec7678faa3ea89353e1f5b9a0cb1bf573110b4191a63fecb2a1ca9bc9170d6b4
+P1:
+  image: /images/publications/p1.webp
+  thumbnail: /images/publications/p1-thumb.webp
+  label: Figure 1
+  alt: AgentSZZ workflow with preprocessing, ReAct investigation, and output generation
+  source: https://arxiv.org/pdf/2604.02665v1#page=3
+  page: 3
+  crop:
+  - 51
+  - 79
+  - 561
+  - 261
+  width: 1720
+  height: 641
+  source_sha256: 6b13747d13737e130179301f8333fbaf11183c437f5f0ee43ebb1d883d6fcef1
+P2:
+  image: /images/publications/p2.webp
+  thumbnail: /images/publications/p2-thumb.webp
+  label: Figure 2
+  alt: DetectLeak pipeline for automatic detection, manual validation, and leakage
+    analysis
+  source: https://arxiv.org/pdf/2502.06215v1#page=5
+  page: 5
+  crop:
+  - 43
+  - 83
+  - 443
+  - 315
+  width: 1822
+  height: 1041
+  source_sha256: d6201a0cd8062f27f10b1571f3df87b1665bbb5291beb02751f3a1c903e8ba25

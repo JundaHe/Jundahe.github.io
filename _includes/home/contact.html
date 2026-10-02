@@ -1,13 +1,9 @@
-<section class="section" id="contact">
-  <div class="wrap">
-    <div class="cta">
-      <div class="cta__text">
-        <h2 class="cta__title">Let's talk.</h2>
-        <p>I am always happy to talk about agent evaluation, testing AI systems, benchmark design, or collaborations.</p>
-      </div>
-      {% if site.author.email %}
-        <a class="button button--light" href="mailto:{{ site.author.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> {{ site.author.email }}</a>
-      {% endif %}
+<section class="section contact-section" id="contact" aria-labelledby="contact-title">
+  <div class="wrap section-layout">
+    <div class="section-head"><h2 class="section-title" id="contact-title">Contact</h2></div>
+    <div class="contact-body">
+      {% if site.author.email %}<a class="contact-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>{% endif %}
+      <p>School of Computing and Information Systems<br>Singapore Management University · Singapore</p>
     </div>
   </div>
 </section>

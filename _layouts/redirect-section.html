@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% include base_path %}
+<main class="wrap section">
+  <h1>{{ page.title }}</h1>
+  <p>This content is now part of the homepage. <a id="section-redirect" href="{{ base_path }}/#{{ page.section }}">Continue to {{ page.title }}</a>.</p>
+</main>
+<script>
+(function () {
+  var link = document.getElementById('section-redirect');
+  var fragment = window.location.hash;
+  if (fragment === '#publications' || fragment === '#first' || fragment === '#collab' || fragment === '#preprints') fragment = '#publications';
+  window.location.replace(link.href.split('#')[0] + (fragment || '#{{ page.section }}'));
+})();
+</script>

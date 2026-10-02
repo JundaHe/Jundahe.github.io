@@ -1,30 +1,26 @@
-<section class="section" id="research">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Research</p>
-      <h2 class="section-title">What I work on</h2>
-      <p class="section-sub">Five threads, one goal: AI systems whose behaviour we can measure, test, and trust.</p>
-    </div>
-    <div class="research-grid">
-      {% for theme in site.data.research %}
-        <article class="research-card research-card--{{ forloop.index }}">
-          <div class="research-card__icon"><i class="{{ theme.icon }}" aria-hidden="true"></i></div>
-          <h3 class="research-card__title">{{ theme.title }}</h3>
-          <p class="research-card__text">{{ theme.text }}</p>
-          {% if theme.pubs %}
-            <div class="research-card__pubs">
-              {% for key in theme.pubs %}
-                {% assign p = site.publications | where: "key", key | first %}
-                {% if p %}
-                  {% capture p_body %}{{ p.content | strip_html | strip }}{% endcapture %}
-                  {% if p_body != "" %}{% assign p_href = base_path | append: p.url %}{% else %}{% assign p_href = base_path | append: "/publications/#" | append: p.key %}{% endif %}
-                  <a class="tag" href="{{ p_href }}" title="{{ p.title | escape }}">{% if p.short %}{{ p.short }}{% else %}{{ p.venue_short }} {{ p.date | date: "%Y" }}{% endif %}</a>
-                {% endif %}
-              {% endfor %}
-            </div>
-          {% endif %}
-        </article>
-      {% endfor %}
+<section class="section research-section" id="research" aria-labelledby="research-title">
+  <div class="wrap section-layout">
+    <div class="section-head"><h2 class="section-title" id="research-title">Research</h2></div>
+    <div>
+      <p class="research-intro">My research focuses on <strong>evaluating and testing LLMs and AI agents</strong> for software engineering. I study reliable automated evaluation, code-generation benchmarks, and systematic testing of agent systems.</p>
+      <details class="inline-details research-details">
+        <summary>All research areas &amp; related work</summary>
+        <div class="research-areas">
+        {% for theme in site.data.research %}
+          <article>
+            <h3>{{ theme.title }}</h3>
+            <p>{{ theme.text }}</p>
+            {% for key in theme.pubs %}
+              {% assign paper = site.publications | where: "key", key | first %}
+              {% if paper %}<a class="tag" href="#{{ paper.key }}">{{ paper.short | default: paper.venue_short }} {{ paper.date | date: "%Y" }}</a>{% endif %}
+            {% endfor %}
+          </article>
+        {% endfor %}
+        </div>
+      </details>
+      <p class="software-links"><span>Open source:</span>
+        {% for sw in site.data.cv.software %}<a href="{{ sw.url }}" title="{{ sw.details | escape }}">{{ sw.name }}</a>{% endfor %}
+      </p>
     </div>
   </div>
 </section>

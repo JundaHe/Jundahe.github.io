@@ -1,19 +1,30 @@
 {% assign selected = site.publications | where: "selected", true | sort: "date" | reverse %}
-{% if selected.size > 0 %}
-<section class="section section--tint" id="selected">
-  <div class="wrap">
-    <div class="section-head section-head--row">
-      <div>
-        <p class="eyebrow">Publications</p>
-        <h2 class="section-title">Selected papers</h2>
-      </div>
-      <a class="text-link" href="{{ base_path }}/publications/">All {{ site.publications.size }} papers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+{% assign all_papers = site.publications | sort: "date" | reverse %}
+<section class="section publications-section" id="publications" aria-labelledby="publications-title">
+  <div class="wrap section-layout">
+    <div class="section-head">
+      <h2 class="section-title" id="publications-title">Selected Publications</h2>
     </div>
-    <ul class="pub-list pub-list--cards">
-      {% for post in selected %}
-        {% include pub-item.html post=post %}
-      {% endfor %}
-    </ul>
+    <div class="publications-body">
+      <div class="pub-toolbar" id="pub-toolbar" hidden>
+        <label class="search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" id="pub-search" placeholder="Search title, author, venue or year…" aria-label="Search all publications" aria-controls="paper-results">
+        </label>
+        <span class="pub-toolbar__count" id="pub-count" aria-live="polite"></span>
+      </div>
+      <div id="paper-results">
+        <ul class="pub-list pub-group">
+          {% for post in selected %}{% include pub-item.html post=post %}{% endfor %}
+        </ul>
+        <details class="inline-details" id="more-publications">
+          <summary><span class="details-closed">Show {{ site.publications.size | minus: selected.size }} more papers</span><span class="details-open">Show selected papers only</span></summary>
+          <ul class="pub-list pub-group">
+            {% for post in all_papers %}{% unless post.selected %}{% include pub-item.html post=post %}{% endunless %}{% endfor %}
+          </ul>
+        </details>
+        <p class="pub-empty" id="pub-empty" hidden>No papers found. Try another title, author, venue or year.</p>
+      </div>
+    </div>
   </div>
 </section>
-{% endif %}

@@ -1,33 +1,26 @@
 ---
 layout: default
 ---
-{% comment %}
-  首页布局：全宽，没有左侧栏。
-  顶部 hero 的文字来自 _pages/about.md 的 front matter（hero_lead），
-  "About" 一节的正文就是 about.md 的 Markdown 内容，其余几节在 _includes/home/ 里。
-{% endcomment %}
 {% include base_path %}
-
-<main class="site-main home" role="main">
+<main class="site-main home" id="main-content">
   {% include home/hero.html %}
-
-  <section class="section" id="about">
-    <div class="wrap about">
-      <div class="section-head">
-        <p class="eyebrow">About</p>
-        <h2 class="section-title">Hello, I'm {{ site.author.name | split: " " | first }}.</h2>
-      </div>
-      <div class="about__body">
-        <div class="prose">
-          {{ content }}
-        </div>
-        {% include home/stats.html %}
-      </div>
-    </div>
-  </section>
-
-  {% include home/news.html %}
+  {% include home/background.html %}
   {% include home/research.html %}
-  {% include home/selected.html %}
+  {% include home/news.html %}
   {% include home/contact.html %}
+  {% include home/selected.html %}
 </main>
+<dialog class="figure-dialog" id="figure-dialog" aria-labelledby="figure-dialog-title" aria-describedby="figure-dialog-caption">
+  <div class="figure-dialog__header">
+    <h2 id="figure-dialog-title"></h2>
+    <button type="button" class="figure-dialog__close" aria-label="Close figure">×</button>
+  </div>
+  <div class="figure-dialog__image"><img id="figure-dialog-image" alt=""></div>
+  <div class="figure-dialog__footer">
+    <p id="figure-dialog-caption"></p>
+    <a id="figure-dialog-source">View in paper <span aria-hidden="true">↗</span></a>
+  </div>
+</dialog>
+<script src="{{ base_path }}/assets/js/pub-filter.js" defer></script>
+<script src="{{ base_path }}/assets/js/home.js" defer></script>
+<script src="{{ base_path }}/assets/js/publication-figures.js" defer></script>

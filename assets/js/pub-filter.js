@@ -1,58 +1,47 @@
-/* Publications page filters: authorship group + venue type + free-text search.
-   Progressive enhancement: the toolbar stays hidden if this script never runs. */
+/* Search the full bibliography without leaving the homepage. */
 (function () {
   var toolbar = document.getElementById('pub-toolbar');
-  if (!toolbar) { return; }
-
-  var items = Array.prototype.slice.call(document.querySelectorAll('.pub-group .pub-item'));
-  var groups = Array.prototype.slice.call(document.querySelectorAll('.pub-group'));
-  var chips = Array.prototype.slice.call(toolbar.querySelectorAll('.chip'));
+  if (!toolbar) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll('#paper-results .pub-item'));
   var search = document.getElementById('pub-search');
   var count = document.getElementById('pub-count');
   var empty = document.getElementById('pub-empty');
-  var state = { category: 'all', type: null, q: '' };
+  var more = document.getElementById('more-publications');
+  var wasOpen = more.open;
+  var searching = false;
 
-  function apply() {
-    var shown = 0;
-    items.forEach(function (li) {
-      var ok = (state.category === 'all' || li.getAttribute('data-category') === state.category) &&
-               (!state.type || li.getAttribute('data-type') === state.type) &&
-               (!state.q || (li.getAttribute('data-search') || '').indexOf(state.q) !== -1);
-      li.hidden = !ok;
-      if (ok) { shown += 1; }
-    });
-    groups.forEach(function (g) {
-      g.hidden = !g.querySelector('.pub-item:not([hidden])');
-    });
+  function updateCount() {
+    var shown = items.filter(function (item) {
+      return !item.hidden && (!more.contains(item) || more.open);
+    }).length;
     count.textContent = shown + ' of ' + items.length + ' papers';
-    empty.hidden = shown !== 0;
   }
 
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var key = chip.getAttribute('data-filter');
-      var value = chip.getAttribute('data-value');
-      if (key === 'type') {
-        state.type = (state.type === value) ? null : value;
-      } else {
-        state.category = value;
-      }
-      chips.forEach(function (c) {
-        var k = c.getAttribute('data-filter');
-        var v = c.getAttribute('data-value');
-        var active = (k === 'type') ? (state.type === v) : (state.category === v);
-        c.classList.toggle('is-active', active);
-        c.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      apply();
+  function apply() {
+    var query = search.value.trim().toLowerCase();
+    if (query && !searching) wasOpen = more.open;
+    items.forEach(function (item) {
+      item.hidden = !!query && (item.getAttribute('data-search') || '').indexOf(query) === -1;
     });
-  });
+    var remaining = more.querySelectorAll('.pub-item:not([hidden])').length;
+    more.hidden = !!query && remaining === 0;
+    if (query) more.open = true;
+    else if (searching) more.open = wasOpen;
+    searching = !!query;
+    // Keep matching results visible while searching; the native summary returns on clearing.
+    more.querySelector('summary').hidden = searching;
+    empty.hidden = items.some(function (item) { return !item.hidden; });
+    updateCount();
+  }
 
-  search.addEventListener('input', function () {
-    state.q = search.value.trim().toLowerCase();
-    apply();
+  search.addEventListener('input', apply);
+  more.addEventListener('toggle', updateCount);
+  window.addEventListener('hashchange', function () {
+    if (document.getElementById(window.location.hash.slice(1)) && search.value) {
+      search.value = '';
+      apply();
+    }
   });
-
   toolbar.hidden = false;
   apply();
 })();
