@@ -24,7 +24,7 @@ bundle exec jekyll serve -l -H localhost
 | 完整研究方向（折叠内容） | `_data/research.yml` |
 | 首页精选论文 | 在论文的 front matter 里加 `selected: true` |
 | 论文条目 | `_publications/` 下每篇一个 Markdown 文件 |
-| CV（学历、经费、奖项、报告、教学、服务、经历、软件） | `_data/cv.yml`，`_includes/home/background.html` 负责排版 |
+| 学术背景（学历、奖项、专业服务、软件） | `_data/cv.yml`，`_includes/home/background.html` 负责排版 |
 | 页面布局 | 首页 `_layouts/home.html`（各节在 `_includes/home/`），其他页面 `_layouts/page.html` |
 | 论文配图、图号、原文页码及来源 | `_data/publication_figures.yml`；图片在 `images/publications/` |
 | 论文条目的结构 | `_includes/pub-item.html` |
@@ -33,7 +33,7 @@ bundle exec jekyll serve -l -H localhost
 | 配色和排版 | `_sass/_single-page.scss`（单页布局和配色），基础样式在 `_sass/_custom.scss` |
 | 头像 | 默认不展示字母占位图；添加真实照片后将 `_config.yml` 的 `author.avatar` 改为对应文件名 |
 
-教育时间线和荣誉卡片紧接个人介绍，其他履历在同页展开；研究方向卡片链接到对应论文，图文论文列表位于页面最后，默认展示代表作。
+教育时间线和荣誉卡片紧接个人介绍，专业服务与软件在同页展开；研究方向卡片链接到对应论文，图文论文列表位于页面最后，默认展示代表作。
 页面使用暖白背景、深绿与金色点缀、衬线标题；首屏的研究图形是装饰性 SVG，不是论文图。配置真实头像后会自动替换该研究图形卡片。
 网站默认浅色显示（不跟随系统深色模式），访客可以用右上角按钮切换，见 `_includes/head/custom.html`。
 

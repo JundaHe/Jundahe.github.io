@@ -30,58 +30,7 @@
 </ul></div>
 </div>
       <details class="inline-details" id="full-background">
-        <summary>Experience, funding, talks &amp; service</summary>
-<div class="background-block"><h3 id="experience">Experience</h3>
-<ul class="cv-list">
-{% for x in site.data.cv.experience %}
-  <li class="cv-entry cv-entry--nodate">
-    <div class="cv-entry__body">
-      <div class="cv-entry__title">{{ x.role }}</div>
-      <div class="cv-entry__org">{{ x.org }}</div>
-      {% if x.details %}<div class="cv-entry__details">{{ x.details }}</div>{% endif %}
-    </div>
-  </li>
-{% endfor %}
-</ul></div>
-
-<div class="background-block"><h3 id="grants">Grants &amp; Funding</h3>
-<ul class="cv-list">
-{% for g in site.data.cv.grants %}
-  <li class="cv-entry">
-    <div class="cv-entry__date">{{ g.dates }}</div>
-    <div class="cv-entry__body">
-      <div class="cv-entry__title">{{ g.title }}</div>
-      {% if g.details %}<div class="cv-entry__details">{{ g.details }}</div>{% endif %}
-    </div>
-  </li>
-{% endfor %}
-</ul></div>
-<div class="background-block"><h3 id="talks">Invited Talks</h3>
-<ul class="cv-list">
-{% for t in site.data.cv.talks %}
-  <li class="cv-entry">
-    <div class="cv-entry__date">{{ t.date }}</div>
-    <div class="cv-entry__body">
-      <div class="cv-entry__title"><em>{{ t.title }}</em></div>
-      <div class="cv-entry__org">{{ t.venue }}</div>
-      {% if t.host %}<div class="cv-entry__details">Invited by {{ t.host }}</div>{% endif %}
-    </div>
-  </li>
-{% endfor %}
-</ul></div>
-<div class="background-block"><h3 id="teaching">Teaching</h3>
-<ul class="cv-list">
-{% for t in site.data.cv.teaching %}
-  <li class="cv-entry">
-    <div class="cv-entry__date">{{ t.date }}</div>
-    <div class="cv-entry__body">
-      <div class="cv-entry__title">{{ t.role }}</div>
-      <div class="cv-entry__org">{{ t.institution }}</div>
-      {% if t.details %}<div class="cv-entry__details">{{ t.details }}</div>{% endif %}
-    </div>
-  </li>
-{% endfor %}
-</ul></div>
+        <summary>Professional service &amp; software</summary>
 <div class="background-block"><h3 id="service">Professional Service</h3>
 <ul class="cv-list">
 {% for s in site.data.cv.service %}

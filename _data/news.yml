@@ -3,7 +3,7 @@
 # dates may be sorting placeholders and must not be reused as acceptance dates.
 # Paper keys link each announcement to its homepage entry. source records evidence
 # for maintenance, without adding citation clutter to the visible news feed.
-# Publication/acceptance sources checked 2026-10-03; talks/award retained from the CV.
+# Publication/acceptance sources checked 2026-10-03; award retained from the CV.
 - date: "2026"
   paper: C6
   text: "[AgentChaos: Chaos Engineering for Agent Systems](#C6) was accepted at **ASE 2026**."
@@ -44,10 +44,6 @@
   paper: C9
   text: "Our survey [Assessing and Advancing Benchmarks for Evaluating LLMs in SE Tasks](#C9) is published in **TOSEM**."
   source: "https://api.crossref.org/works/10.1145/3786771"
-- date: "2025.11"
-  text: "Invited talk at Korea University, Seoul: *From Code to Courtroom: LLMs as the New Software Judges*."
-- date: "2025.10"
-  text: "Invited talk at Osaka University: *When LLMs Judge Software: Toward Trustworthy Automated Evaluation*."
 - date: "2025.05"
   paper: F3
   text: "[LLM-Based Multi-Agent Systems for Software Engineering](#F3) is published in **TOSEM**, as part of its 2030 roadmap special issue."

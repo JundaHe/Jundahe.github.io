@@ -17,20 +17,6 @@ education:
     institution: "University College London, United Kingdom"
     details: "Department of Computer Science"
 
-experience:
-  - role: "Research Engineer"
-    org: "Singapore Management University"
-    details: "AI for software engineering: LLM-based agents, benchmark construction, and evaluation methodology."
-  - role: "Research Assistant"
-    org: "China Academy of Industrial Internet"
-  - role: "Software Engineer"
-    org: "iCarbonX"
-
-grants:
-  - dates: "2023 – 2025"
-    title: "TitanCA: Vulnerability Detection using Large Code Models"
-    details: "Government Technology Agency (GovTech), Singapore — total award over SGD $3.8M"
-
 awards:
   - year: "2025"
     title: "PhD Research Excellence Award"
@@ -44,26 +30,6 @@ awards:
   - year: "2024"
     title: "ACM SIGSOFT CAPS Travel Fund"
     org: "ACM SIGSOFT"
-
-talks:
-  - date: "2025.11"
-    title: "From Code to Courtroom: LLMs as the New Software Judges"
-    venue: "Workshop on the Next Generation of CodeLLMs and Their Applications, Korea University, Seoul"
-    host: "Prof. Dongsun Kim"
-  - date: "2025.10"
-    title: "When LLMs Judge Software: Toward Trustworthy Automated Evaluation"
-    venue: "Lab seminar, Osaka University, Japan"
-    host: "Prof. Raula Gaikovina Kula"
-
-teaching:
-  - date: "2026.01"
-    role: "Course Development"
-    institution: "Singapore Management University, Singapore"
-    details: "CS706: Software Mining and Analysis — contributed to course design discussions with Prof. David Lo and prepared lecture slides"
-  - date: "2023.10"
-    role: "Course Development"
-    institution: "North Carolina State University, USA"
-    details: "CSC791 (graduate special topics): designed laboratory exercises and instructional materials for the course"
 
 service:
   - label: "Committees"

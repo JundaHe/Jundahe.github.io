@@ -154,9 +154,6 @@ html[data-theme="dark"] {
   .background-overview .cv-entry { grid-template-columns: 1fr; gap: 0.15rem; }
   .prose .cv-entry .cv-entry__date { background: none; padding: 0; color: var(--muted); font-weight: 400; font-size: 0.75rem; }
   #awards + .cv-list .cv-entry__date,
-  #grants + .cv-list .cv-entry__date,
-  #talks + .cv-list .cv-entry__date,
-  #teaching + .cv-list .cv-entry__date,
   #service + .cv-list .cv-entry__date { color: var(--muted); background: none; }
   .cv-entry .cv-entry__title { font-size: 0.86rem; font-weight: 550; }
   .cv-entry .cv-entry__org { font-size: 0.8rem; }
