@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Junda He">
+  <rect width="400" height="400" fill="#edf4f0"/>
+  <path d="M0 320H400M0 340H400M0 360H400M0 380H400" stroke="#285f57" stroke-opacity=".08"/>
+  <text x="200" y="206" fill="#285f57" font-family="'Plus Jakarta Sans', 'Inter', 'Helvetica Neue', Arial, sans-serif"
+        font-size="150" font-weight="600" letter-spacing="-4"
+        text-anchor="middle" dominant-baseline="central">JH</text>
+</svg>

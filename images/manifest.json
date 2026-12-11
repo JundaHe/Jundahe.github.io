@@ -1,0 +1,19 @@
+{
+	"name": "Junda He",
+	"short_name": "Junda He",
+	"description": "Junda He, Ph.D. candidate at Singapore Management University. Research on evaluating and testing LLMs and AI agents for software engineering.",
+	"start_url": "/",
+	"lang": "en-US",
+	"icons": [
+		{
+			"src": "/images/favicon-192x192.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "/images/favicon-512x512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		}
+	]
+}
